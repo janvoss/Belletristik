@@ -1,0 +1,15 @@
+# Einleitung {.unnumbered}
+
+Dieses Buchprojekt bietet einen kompakten, vergleichenden Überblick über die Entwicklung der Belletristik vom **18. Jahrhundert bis heute** in vier zentralen Literaturräumen:
+
+- **USA**
+- **Frankreich**
+- **UK und Irland**
+- **Deutschland**
+
+Jedes Länderkapitel gliedert sich in sechs Epochen mit zentralen Merkmalen, Autorinnen, Autoren und Werken sowie einer visuellen Übersicht (Graphviz-Zeitstrahl und Wordcloud).
+
+::: {.callout-note}
+## Hinweis zur Engine `knitr` und Python-Chunks
+Dieses Projekt ist auf `engine: knitr` eingestellt. Damit die `{python}`-Codeblöcke (Graphviz & Wordcloud) beim Rendern automatisch über `reticulate` ausgeführt werden, müssen in R das Paket `reticulate` sowie in Python die Pakete `graphviz`, `wordcloud`, `matplotlib` und `IPython` (plus die Graphviz-Systembinaries) installiert sein.
+:::

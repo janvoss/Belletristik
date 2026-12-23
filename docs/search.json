@@ -1,0 +1,192 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Belletristik vom 18. Jahrhundert bis heute",
+    "section": "",
+    "text": "Einleitung\nDieses Buchprojekt bietet einen kompakten, vergleichenden Überblick über die Entwicklung der Belletristik vom 18. Jahrhundert bis heute in vier zentralen Literaturräumen:\n\nUSA\nFrankreich\nUK und Irland\nDeutschland\n\nJedes Länderkapitel gliedert sich in sechs Epochen mit zentralen Merkmalen, Autorinnen, Autoren und Werken sowie einer visuellen Übersicht (Graphviz-Zeitstrahl und Wordcloud).\n\n\n\n\n\n\nHinweisHinweis zur Engine knitr und Python-Chunks\n\n\n\nDieses Projekt ist auf engine: knitr eingestellt. Damit die {python}-Codeblöcke (Graphviz & Wordcloud) beim Rendern automatisch über reticulate ausgeführt werden, müssen in R das Paket reticulate sowie in Python die Pakete graphviz, wordcloud, matplotlib und IPython (plus die Graphviz-Systembinaries) installiert sein.",
+    "crumbs": [
+      "Einleitung"
+    ]
+  },
+  {
+    "objectID": "usa.html",
+    "href": "usa.html",
+    "title": "1  USA",
+    "section": "",
+    "text": "1.1 Epochen-Zeitstrahl\nDie Entwicklung der US-amerikanischen Belletristik vom 18. Jahrhundert bis heute spiegelt die Geschichte, die gesellschaftlichen Umbrüche und die kulturelle Identitätssuche der Vereinigten Staaten wider. Sie lässt sich grob in folgenden Epochen.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>USA</span>"
+    ]
+  },
+  {
+    "objectID": "usa.html#spätes-18.-jahrhundert-aufklärung-revolution-und-die-ersten-romane",
+    "href": "usa.html#spätes-18.-jahrhundert-aufklärung-revolution-und-die-ersten-romane",
+    "title": "1  USA",
+    "section": "1.2 1. Spätes 18. Jahrhundert: Aufklärung, Revolution und die ersten Romane",
+    "text": "1.2 1. Spätes 18. Jahrhundert: Aufklärung, Revolution und die ersten Romane\nIn der Zeit der Staatsgründung dominierten zunächst politische Schriften, Essays und Autobiografien (z. B. Benjamin Franklin, Thomas Paine). Erst nach der Unabhängigkeit entstanden die ersten eigenständigen amerikanischen Romane, die sich oft an europäischen Vorbildern (wie dem Briefroman oder dem Schauerroman) orientierten.\n\nMerkmale: Moralische Belehrung, Betonung von Vernunft, Tugend und der neuen nationalen Identität; frühe Auseinandersetzung mit Geschlechterrollen und der Wildnis.\nWichtige Autoren & Werke:\n\nWilliam Hill Brown: The Power of Sympathy (1789 – gilt oft als erster amerikanischer Roman)\nSusanna Rowson: Charlotte Temple (1791 – ein riesiger Bestseller über Verführung und Moral)\nCharles Brockden Brown: Wieland (1798 – Begründer des amerikanischen Schauerromans / American Gothic)",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>USA</span>"
+    ]
+  },
+  {
+    "objectID": "usa.html#erste-hälfte-des-19.-jahrhunderts-romantik-und-transzendentalismus-ca.-18201860",
+    "href": "usa.html#erste-hälfte-des-19.-jahrhunderts-romantik-und-transzendentalismus-ca.-18201860",
+    "title": "1  USA",
+    "section": "1.3 2. Erste Hälfte des 19. Jahrhunderts: Romantik und Transzendentalismus (ca. 1820–1860)",
+    "text": "1.3 2. Erste Hälfte des 19. Jahrhunderts: Romantik und Transzendentalismus (ca. 1820–1860)\nIn dieser Phase („American Renaissance“) löste sich die amerikanische Literatur endgültig von europäischen Mustern und schuf eigene Mythen.\n\nMerkmale: Verherrlichung der unberührten Natur, Individualismus, Intuition über Verstand (Transzendentalismus) sowie die dunkle Seite der menschlichen Psyche und Schuld (Dark Romanticism).\nWichtige Autoren & Werke:\n\nWashington Irving: Rip Van Winkle (1819), The Legend of Sleepy Hollow (1820)\nJames Fenimore Cooper: Lederstrumpf-Erzählungen (u. a. Der letzte Mohikaner, 1826)\nRalph Waldo Emerson & Henry David Thoreau: Walden (1854 – philosophisch-literarische Naturbetrachtung)\nNathaniel Hawthorne: Der scharlachrote Buchstabe (The Scarlet Letter, 1850)\nHerman Melville: Moby-Dick (1851)\nEdgar Allan Poe: Meister der Kurzgeschichte, des Horrors und Begründer der Detektivgeschichte (Der Untergang des Hauses Usher, Der Rabe)\nHarriet Beecher Stowe: Onkel Toms Hütte (1852 – politisch hochwirksamer Roman gegen die Sklaverei)",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>USA</span>"
+    ]
+  },
+  {
+    "objectID": "usa.html#zweite-hälfte-des-19.-jahrhunderts-realismus-regionalismus-und-naturalismus-ca.-18651914",
+    "href": "usa.html#zweite-hälfte-des-19.-jahrhunderts-realismus-regionalismus-und-naturalismus-ca.-18651914",
+    "title": "1  USA",
+    "section": "1.4 3. Zweite Hälfte des 19. Jahrhunderts: Realismus, Regionalismus und Naturalismus (ca. 1865–1914)",
+    "text": "1.4 3. Zweite Hälfte des 19. Jahrhunderts: Realismus, Regionalismus und Naturalismus (ca. 1865–1914)\nNach dem traumatischen Amerikanischen Bürgerkrieg und im Zuge von Industrialisierung, Urbanisierung und Masseneinwanderung wandte sich die Literatur der ungeschönten Wirklichkeit zu.\n\nMerkmale: Alltagssprache (Vernacular), psychologische Tiefe, Sozialkritik, Darstellung spezifischer Regionen (Local Color) und – im Naturalismus – der Mensch als Produkt seiner Umwelt und Triebe.\nWichtige Autoren & Werke:\n\nMark Twain: Die Abenteuer des Huckleberry Finn (1884 – Meilenstein durch die Nutzung authentischer Umgangssprache und Gesellschaftskritik)\nHenry James: Bildnis einer Dame (1881 – Fokus auf das Innenleben und den Kontrast zwischen Amerika und Europa)\nKate Chopin: Das Erwachen (1899 – wegweisendes Werk des frühen Feminismus)\nStephen Crane: Die rote Tapferkeitsmedaille (1895 – unheroische Darstellung des Bürgerkriegs)\nJack London: Ruf der Wildnis (1903), Martin Eden (1909)\nTheodore Dreiser: Schwester Carrie (1900)\nEdith Wharton: Zeit der Unschuld (1920, thematisch im späten 19. Jh. angesiedelt)",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>USA</span>"
+    ]
+  },
+  {
+    "objectID": "usa.html#zwischenkriegszeit-moderne-und-lost-generation-ca.-19141945",
+    "href": "usa.html#zwischenkriegszeit-moderne-und-lost-generation-ca.-19141945",
+    "title": "1  USA",
+    "section": "1.5 4. Zwischenkriegszeit: Moderne und „Lost Generation“ (ca. 1914–1945)",
+    "text": "1.5 4. Zwischenkriegszeit: Moderne und „Lost Generation“ (ca. 1914–1945)\nDer Erste Weltkrieg, die „Roaring Twenties“ und die Weltwirtschaftskrise (Great Depression) führten zu radikalen formalen Experimenten und tiefer Desillusionierung.\n\nMerkmale: Fragmentierte Erzählweisen, Bewusstseinsstrom (Stream of Consciousness), knapper, unterkühlter Stil („Eisberg-Theorie“), Kritik am „Amerikanischen Traum“, soziale Not und das Aufblühen afroamerikanischer Literatur (Harlem Renaissance).\nWichtige Autoren & Werke:\n\nF. Scott Fitzgerald: Der große Gatsby (1925 – Kritik am Materialismus der 1920er)\nErnest Hemingway: Fiesta (1926), Wem die Stunde schlägt (1940)\nWilliam Faulkner: Schall und Wahn (1929 – komplexe Südstaaten-Chroniken)\nJohn Steinbeck: Früchte des Zorns (1939 – Elend der Wanderarbeiter in der Depression)\nZora Neale Hurston: Vor ihren Augen sahen sie Gott (1937 – Hauptwerk der Harlem Renaissance)\nJohn Dos Passos: Manhattan Transfer (1925)",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>USA</span>"
+    ]
+  },
+  {
+    "objectID": "usa.html#nachkriegszeit-bis-1980er-konformitätskritik-beat-generation-und-postmoderne",
+    "href": "usa.html#nachkriegszeit-bis-1980er-konformitätskritik-beat-generation-und-postmoderne",
+    "title": "1  USA",
+    "section": "1.6 5. Nachkriegszeit bis 1980er: Konformitätskritik, Beat Generation und Postmoderne",
+    "text": "1.6 5. Nachkriegszeit bis 1980er: Konformitätskritik, Beat Generation und Postmoderne\nNach dem Zweiten Weltkrieg stiegen die USA zur Supermacht auf. In der Literatur standen jedoch oft Entfremdung, Rebellion gegen spießbürgerliche Normen, die Bürgerrechtsbewegung und das Hinterfragen der Realität selbst im Mittelpunkt.\n\nMerkmale: Subkulturelle Rebellion (Beat Generation), ironisches Spiel mit Erzählformen, Metafiktion, schwarzer Humor und Absurdität (Postmoderne) sowie die Etablierung jüdisch-amerikanischer und afroamerikanischer Stimmen im Mainstream.\nWichtige Autoren & Werke:\n\nJ. D. Salinger: Der Fänger im Roggen (1951 – Kultbuch jugendlicher Entfremdung)\nRalph Ellison: Der unsichtbare Mann (1952)\nJames Baldwin: Giovannis Zimmer (1956), Gehe hin und verkünde es vom Berge (1953)\nJack Kerouac: Unterwegs (On the Road, 1957 – Hauptwerk der Beat Generation)\nHarper Lee: Wer die Nachtigall stört (1960)\nJoseph Heller: Catch-22 (1961) & Kurt Vonnegut: Schlachthof 5 (1969) – Antikriegssatiren\nThomas Pynchon: Die Enden der Parabel (1973 – komplexe Postmoderne)\nPhilip Roth, Saul Bellow, John Updike: Chronisten des amerikanischen Mittelstands und jüdisch-amerikanischer Identität\nToni Morrison: Menschenkind (Beloved, 1987 – Aufarbeitung der Sklaverei; Literaturnobelpreis 1993)",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>USA</span>"
+    ]
+  },
+  {
+    "objectID": "usa.html#er-bis-heute-pluralismus-diversität-und-gegenwartsliteratur",
+    "href": "usa.html#er-bis-heute-pluralismus-diversität-und-gegenwartsliteratur",
+    "title": "1  USA",
+    "section": "1.7 6. 1990er bis heute: Pluralismus, Diversität und Gegenwartsliteratur",
+    "text": "1.7 6. 1990er bis heute: Pluralismus, Diversität und Gegenwartsliteratur\nSeit dem Ende des Kalten Krieges ist die US-Belletristik stark durch Globalisierung, Digitalisierung, politische Polarisierung und eine enorme Vielfalt an Perspektiven geprägt.\n\nMerkmale: Fokus auf Identität, Herkunft und Migration (asiatisch-amerikanische, lateinamerikanische, indigene und queere Stimmen), „Hysterischer Realismus“ / Maximalismus, Autofiktion, Klimakrise (Cli-Fi) sowie die Rückkehr zu großen realistischen Gesellschaftsromanen.\nWichtige Autoren & Werke:\n\nDon DeLillo: Unterwelt (1997)\nDavid Foster Wallace: Unendlicher Spaß (Infinite Jest, 1996 – monumentale Analyse der Unterhaltungsgesellschaft)\nJonathan Franzen: Die Korrekturen (2001), Freedom (2010 – klassischer Familien- und Gesellschaftsroman)\nCormac McCarthy: Die Straße (2006 – postapokalyptischer Roman)\nGeorge Saunders: Lincoln im Bardo (2017)\nColson Whitehead: Underground Railroad (2016)\nDonna Tartt: Der Distelfink (2013)\nStimmen der Vielfalt & Gegenwart: Jhumpa Lahiri, Viet Thanh Nguyen (Der Sympathisant), Ocean Vuong (Auf Erden sind wir kurz grandios), Louise Erdrich, Jesmyn Ward, Hanya Yanagihara (Ein wenig Leben), Ottessa Moshfegh.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>USA</span>"
+    ]
+  },
+  {
+    "objectID": "usa.html#zusammenfassende-entwicklungslinie",
+    "href": "usa.html#zusammenfassende-entwicklungslinie",
+    "title": "1  USA",
+    "section": "1.8 Zusammenfassende Entwicklungslinie",
+    "text": "1.8 Zusammenfassende Entwicklungslinie\nWährend die US-Belletristik im 18. und frühen 19. Jahrhundert noch darum rang, eine eigene Stimme abseits Europas zu finden und den Mythos des neuen Kontinents zu formen, entwickelte sie sich im 20. Jahrhundert durch ihre stilistische Innovation (Hemingway, Faulkner) und Gesellschaftskritik zu einer der weltweit einflussreichsten Literaturen. Heute zeichnet sie sich vor allem durch ihre Vielstimmigkeit aus, in der der „Amerikanische Traum“ aus unterschiedlichsten kulturellen, ethnischen und sozialen Blickwinkeln kritisch hinterfragt wird.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>USA</span>"
+    ]
+  },
+  {
+    "objectID": "usa.html#visualisierung-epochen-zeitstrahl",
+    "href": "usa.html#visualisierung-epochen-zeitstrahl",
+    "title": "1  USA",
+    "section": "1.8 Visualisierung: Epochen-Zeitstrahl",
+    "text": "1.8 Visualisierung: Epochen-Zeitstrahl",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>USA</span>"
+    ]
+  },
+  {
+    "objectID": "deutschland.html",
+    "href": "deutschland.html",
+    "title": "4  Deutschland",
+    "section": "",
+    "text": "4.1 1. 18. Jahrhundert: Aufklärung, Empfindsamkeit und Sturm und Drang\nDie Entwicklung der deutschsprachigen Belletristik vom 18. Jahrhundert bis heute ist geprägt von der späten nationalen Einigung, dem Wechselspiel aus bürgerlicher Innerlichkeit und philosophischer Radikalität sowie den tiefen historischen Zäsuren des 20. Jahrhunderts – insbesondere den beiden Weltkriegen, der Zeit des Nationalsozialismus, der Teilung Deutschlands und der Wiedervereinigung. Sie lässt sich grob in folgende Epochen und Strömungen unterteilen.\nIm 18. Jahrhundert emanzipierte sich die deutschsprachige Literatur vom Vorbild der französischen Klassik und entwickelte sich zu einer eigenständigen bürgerlichen Literatur. Vernunft, religiöse Toleranz und Gefühlskultur lösten die höfische Repräsentation ab.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Deutschland</span>"
+    ]
+  },
+  {
+    "objectID": "deutschland.html#jahrhundert-aufklärung-empfindsamkeit-und-sturm-und-drang",
+    "href": "deutschland.html#jahrhundert-aufklärung-empfindsamkeit-und-sturm-und-drang",
+    "title": "4  Deutschland",
+    "section": "",
+    "text": "Merkmale: Vernunftglauben, Erziehungsgedanke, Toleranz, bürgerliches Trauerspiel (Aufklärung); innige Gefühlskultur (Empfindsamkeit); Rebellion gegen Autoritäten und Verehrung des „Originalgenies“ (Sturm und Drang).\nWichtige Autoren & Werke:\n\nGotthold Ephraim Lessing: Emilia Galotti (1772), Nathan der Weise (1779)\nChristoph Martin Wieland: Geschichte des Agathon (1766/67 – früher Bildungsroman)\nJohann Wolfgang von Goethe: Die Leiden des jungen Werthers (1774)\nFriedrich Schiller: Die Räuber (1781), Kabale und Liebe (1784)\nSophie von La Roche: Geschichte des Fräuleins von Sternheim (1771)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Deutschland</span>"
+    ]
+  },
+  {
+    "objectID": "deutschland.html#um-1800-bis-ca.-1830-weimarer-klassik-und-romantik",
+    "href": "deutschland.html#um-1800-bis-ca.-1830-weimarer-klassik-und-romantik",
+    "title": "4  Deutschland",
+    "section": "4.2 2. Um 1800 bis ca. 1830: Weimarer Klassik und Romantik",
+    "text": "4.2 2. Um 1800 bis ca. 1830: Weimarer Klassik und Romantik\nAls Reaktion auf die Französische Revolution und die gesellschaftlichen Umbrüche entstanden parallel zwei prägende Strömungen: das harmonische Humanitätsideal der Klassik und die entgrenzte Phantasie der Romantik.\n\nMerkmale: Harmonie, Maß, Bildung und Humanität (Weimarer Klassik); Hinwendung zum Unbewussten, zu Traum, Nacht, Mittelalter, Volksmärchen und „Universalpoesie“ (Romantik).\nWichtige Autoren & Werke:\n\nJohann Wolfgang von Goethe: Wilhelm Meisters Lehrjahre (1795/96), Faust. Eine Tragödie (1808)\nFriedrich Schiller: Wallenstein (1800), Wilhelm Tell (1804)\nFriedrich Hölderlin: Hyperion (1797/99) & Heinrich von Kleist: Michael Kohlhaas (1810), Der zerbrochne Krug (1808)\nNovalis: Heinrich von Ofterdingen (1802)\nE. T. A. Hoffmann: Der Sandmann (1816 – Schwarze Romantik)\nJoseph von Eichendorff: Aus dem Leben eines Taugenichts (1826)\nBrüder Grimm: Kinder- und Hausmärchen (ab 1812)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Deutschland</span>"
+    ]
+  },
+  {
+    "objectID": "deutschland.html#jahrhundert-biedermeier-vormärz-realismus-und-naturalismus",
+    "href": "deutschland.html#jahrhundert-biedermeier-vormärz-realismus-und-naturalismus",
+    "title": "4  Deutschland",
+    "section": "4.3 3. 19. Jahrhundert: Biedermeier, Vormärz, Realismus und Naturalismus",
+    "text": "4.3 3. 19. Jahrhundert: Biedermeier, Vormärz, Realismus und Naturalismus\nZwischen politischer Restauration nach dem Wiener Kongress, der Revolution von 1848/49 und der späten Industrialisierung schwankte die Literatur zwischen politischer Anklage, privatem Rückzug und präziser Alltagsbeobachtung.\n\nMerkmale: Rückzug ins Private (Biedermeier); politische Kampf- und Freiheitsliteratur (Vormärz / Junges Deutschland); verklärende Alltags- und Gesellschaftsdarstellung (Poetischer Realismus); ungeschönte Milieustudien (Naturalismus).\nWichtige Autoren & Werke:\n\nGeorg Büchner: Woyzeck (Fragment, 1836/37), Dantons Tod (1835)\nHeinrich Heine: Deutschland. Ein Wintermärchen (1844)\nAnnette von Droste-Hülshoff: Die Judenbuche (1842)\nTheodor Storm: Der Schimmelreiter (1888)\nGottfried Keller (Schweiz): Der grüne Heinrich (1854/55)\nTheodor Fontane: Effi Briest (1894/95 – Höhepunkt des Gesellschaftsromans)\nGerhart Hauptmann: Die Weber (1892; Literaturnobelpreis 1912)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Deutschland</span>"
+    ]
+  },
+  {
+    "objectID": "deutschland.html#klassische-moderne-weimarer-republik-und-exil",
+    "href": "deutschland.html#klassische-moderne-weimarer-republik-und-exil",
+    "title": "4  Deutschland",
+    "section": "4.4 4. 1900–1945: Klassische Moderne, Weimarer Republik und Exil",
+    "text": "4.4 4. 1900–1945: Klassische Moderne, Weimarer Republik und Exil\nUm die Jahrhundertwende und in der Weimarer Republik erlebte die deutschsprachige Literatur eine enorme stilistische Vielfalt, die 1933 durch die Machtübernahme der Nationalsozialisten, Bücherverbrennungen und massenhafte Vertreibung jäh zerschlagen wurde.\n\nMerkmale: Sprachkrise und Ich-Verlust, Expressionismus (Großstadt, Apokalypse, Entfremdung), Neue Sachlichkeit, Exilliteratur und „Innere Emigration“.\nWichtige Autoren & Werke:\n\nThomas Mann: Buddenbrooks (1901), Der Zauberberg (1924; Literaturnobelpreis 1929)\nFranz Kafka: Die Verwandlung (1915), Der Process (postum 1925)\nAlfred Döblin: Berlin Alexanderplatz (1929)\nHermann Hesse: Der Steppenwolf (1927; Literaturnobelpreis 1946)\nRobert Musil (Österreich): Der Mann ohne Eigenschaften (1930–1943)\nBertolt Brecht: Die Dreigroschenoper (1928), Mutter Courage und ihre Kinder (1941)\nErich Maria Remarque: Im Westen nichts Neues (1929)\nAnna Seghers: Das siebte Kreuz (1942) & Irmgard Keun: Das kunstseidene Mädchen (1932)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Deutschland</span>"
+    ]
+  },
+  {
+    "objectID": "deutschland.html#trümmerliteratur-gruppe-47-brd-und-ddr",
+    "href": "deutschland.html#trümmerliteratur-gruppe-47-brd-und-ddr",
+    "title": "4  Deutschland",
+    "section": "4.5 5. 1945–1989: Trümmerliteratur, Gruppe 47, BRD und DDR",
+    "text": "4.5 5. 1945–1989: Trümmerliteratur, Gruppe 47, BRD und DDR\nNach dem Zweiten Weltkrieg und dem Holocaust stand die Literatur vor der Aufgabe eines sprachlichen Neuanfangs. Bis 1989 entwickelte sie sich in zwei getrennten deutschen Staaten mit sehr unterschiedlichen Bedingungen weiter.\n\nMerkmale: Kahlschlag- und Trümmerliteratur, Aufarbeitung der Schuld durch die Gruppe 47, Neue Subjektivität und Postmoderne im Westen; Sozialistischer Realismus, Zensur und subtile Systemkritik in der DDR-Literatur.\nWichtige Autoren & Werke:\n\nWolfgang Borchert: Draußen vor der Tür (1947)\nHeinrich Böll: Ansichten eines Clowns (1963; Literaturnobelpreis 1972)\nGünter Grass: Die Blechtrommel (1959; Literaturnobelpreis 1999)\nIngeborg Bachmann (Österreich: Malina, 1971) & Paul Celan (Todesfuge)\nMax Frisch (Homo faber, 1957) & Friedrich Dürrenmatt (Die Physiker, 1962 – Schweiz)\nChrista Wolf: Der geteilte Himmel (1963), Kassandra (1983)\nUwe Johnson: Jahrestage (1970–1983)\nPatrick Süskind: Das Parfum (1985)",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Deutschland</span>"
+    ]
+  },
+  {
+    "objectID": "deutschland.html#er-bis-heute-wenderoman-pop-literatur-und-postmigrantische-gegenwart",
+    "href": "deutschland.html#er-bis-heute-wenderoman-pop-literatur-und-postmigrantische-gegenwart",
+    "title": "4  Deutschland",
+    "section": "4.6 6. 1990er bis heute: Wenderoman, Pop-Literatur und Postmigrantische Gegenwart",
+    "text": "4.6 6. 1990er bis heute: Wenderoman, Pop-Literatur und Postmigrantische Gegenwart\nSeit der Wiedervereinigung hat sich die deutschsprachige Literatur stark pluralisiert: Neben die Aufarbeitung von DDR- und NS-Vergangenheit traten Popliteratur, eine neue Erzählfreude sowie zunehmend postmigrantische und globale Perspektiven.\n\nMerkmale: Wendeliteratur, Rückkehr des realistischen Erzählens, Autofiktion, ökologische und soziale Krisen sowie starke Stimmen mit Migrations- und Familiengeschichten jenseits des klassischen Kanons.\nWichtige Autoren & Werke:\n\nBernhard Schlink: Der Vorleser (1995)\nW. G. Sebald: Austerlitz (2001)\nChristian Kracht: Faserland (1995 – Popliteratur)\nHerta Müller: Atemschaukel (2009; Literaturnobelpreis 2009)\nDaniel Kehlmann: Die Vermessung der Welt (2005)\nJuli Zeh: Unterleuten (2016)\nJenny Erpenbeck: Heimsuchung (2008), Kairos (2021)\nSaša Stanišić (Herkunft, 2019), Fatma Aydemir (Dschinns, 2022), Lutz Seiler (Kruso, 2014) & Emine Sevgi Özdamar",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Deutschland</span>"
+    ]
+  },
+  {
+    "objectID": "deutschland.html#zusammenfassende-entwicklungslinie",
+    "href": "deutschland.html#zusammenfassende-entwicklungslinie",
+    "title": "4  Deutschland",
+    "section": "4.7 Zusammenfassende Entwicklungslinie",
+    "text": "4.7 Zusammenfassende Entwicklungslinie\nAusgehend von der Aufklärung, Klassik und Romantik prägte die deutschsprachige Literatur zunächst vor allem philosophische Tiefe, Innerlichkeit und den Bildungsroman. Nach den Brüchen der Moderne, des Exils und der Nachkriegszeit in zwei deutschen Staaten entwickelte sie sich heute zu einer offenen, international vernetzten und stilistisch breiten Gegenwartsliteratur, die deutsche Geschichte, Identität und gesellschaftlichen Wandel aus vielfältigen Perspektiven beleuchtet.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Deutschland</span>"
+    ]
+  },
+  {
+    "objectID": "deutschland.html#visualisierung-epochen-zeitstrahl",
+    "href": "deutschland.html#visualisierung-epochen-zeitstrahl",
+    "title": "4  Deutschland",
+    "section": "4.8 Visualisierung: Epochen-Zeitstrahl",
+    "text": "4.8 Visualisierung: Epochen-Zeitstrahl",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Deutschland</span>"
+    ]
+  }
+]

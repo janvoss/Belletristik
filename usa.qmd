@@ -1,6 +1,277 @@
 # USA
 
+```{python}
+#| output: false
+#| echo: false
+
+
+from collections import Counter
+import re
+# from IPython.display import SVG, display
+from wordcloud import WordCloud
+
+md_text = """
+# USA
+
 Die Entwicklung der US-amerikanischen Belletristik vom 18. Jahrhundert bis heute spiegelt die Geschichte, die gesellschaftlichen Umbrüche und die kulturelle Identitätssuche der Vereinigten Staaten wider. Sie lässt sich grob in folgende Epochen und Strömungen unterteilen:
+
+## 1. Spätes 18. Jahrhundert: Aufklärung, Revolution und die ersten Romane
+
+In der Zeit der Staatsgründung dominierten zunächst politische Schriften, Essays und Autobiografien (z. B. Benjamin Franklin, Thomas Paine). Erst nach der Unabhängigkeit entstanden die ersten eigenständigen amerikanischen Romane, die sich oft an europäischen Vorbildern (wie dem Briefroman oder dem Schauerroman) orientierten.
+
+* **Merkmale:** Moralische Belehrung, Betonung von Vernunft, Tugend und der neuen nationalen Identität; frühe Auseinandersetzung mit Geschlechterrollen und der Wildnis.
+* **Wichtige Autoren & Werke:**
+  * **William Hill Brown:** *The Power of Sympathy* (1789 – gilt oft als erster amerikanischer Roman)
+  * **Susanna Rowson:** *Charlotte Temple* (1791 – ein riesiger Bestseller über Verführung und Moral)
+  * **Charles Brockden Brown:** *Wieland* (1798 – Begründer des amerikanischen Schauerromans / *American Gothic*)
+
+## 2. Erste Hälfte des 19. Jahrhunderts: Romantik und Transzendentalismus (ca. 1820–1860)
+
+In dieser Phase („American Renaissance“) löste sich die amerikanische Literatur endgültig von europäischen Mustern und schuf eigene Mythen.
+
+* **Merkmale:** Verherrlichung der unberührten Natur, Individualismus, Intuition über Verstand (Transzendentalismus) sowie die dunkle Seite der menschlichen Psyche und Schuld (Dark Romanticism).
+* **Wichtige Autoren & Werke:**
+  * **Washington Irving:** *Rip Van Winkle* (1819), *The Legend of Sleepy Hollow* (1820)
+  * **James Fenimore Cooper:** *Lederstrumpf*-Erzählungen (u. a. *Der letzte Mohikaner*, 1826)
+  * **Ralph Waldo Emerson & Henry David Thoreau:** *Walden* (1854 – philosophisch-literarische Naturbetrachtung)
+  * **Nathaniel Hawthorne:** *Der scharlachrote Buchstabe* (*The Scarlet Letter*, 1850)
+  * **Herman Melville:** *Moby-Dick* (1851)
+  * **Edgar Allan Poe:** Meister der Kurzgeschichte, des Horrors und Begründer der Detektivgeschichte (*Der Untergang des Hauses Usher*, *Der Rabe*)
+  * **Harriet Beecher Stowe:** *Onkel Toms Hütte* (1852 – politisch hochwirksamer Roman gegen die Sklaverei)
+
+## 3. Zweite Hälfte des 19. Jahrhunderts: Realismus, Regionalismus und Naturalismus (ca. 1865–1914)
+
+Nach dem traumatischen Amerikanischen Bürgerkrieg und im Zuge von Industrialisierung, Urbanisierung und Masseneinwanderung wandte sich die Literatur der ungeschönten Wirklichkeit zu.
+
+* **Merkmale:** Alltagssprache (Vernacular), psychologische Tiefe, Sozialkritik, Darstellung spezifischer Regionen (Local Color) und – im Naturalismus – der Mensch als Produkt seiner Umwelt und Triebe.
+* **Wichtige Autoren & Werke:**
+  * **Mark Twain:** *Die Abenteuer des Huckleberry Finn* (1884 – Meilenstein durch die Nutzung authentischer Umgangssprache und Gesellschaftskritik)
+  * **Henry James:** *Bildnis einer Dame* (1881 – Fokus auf das Innenleben und den Kontrast zwischen Amerika und Europa)
+  * **Kate Chopin:** *Das Erwachen* (1899 – wegweisendes Werk des frühen Feminismus)
+  * **Stephen Crane:** *Die rote Tapferkeitsmedaille* (1895 – unheroische Darstellung des Bürgerkriegs)
+  * **Jack London:** *Ruf der Wildnis* (1903), *Martin Eden* (1909)
+  * **Theodore Dreiser:** *Schwester Carrie* (1900)
+  * **Edith Wharton:** *Zeit der Unschuld* (1920, thematisch im späten 19. Jh. angesiedelt)
+
+## 4. Zwischenkriegszeit: Moderne und „Lost Generation“ (ca. 1914–1945)
+
+Der Erste Weltkrieg, die „Roaring Twenties“ und die Weltwirtschaftskrise (Great Depression) führten zu radikalen formalen Experimenten und tiefer Desillusionierung.
+
+* **Merkmale:** Fragmentierte Erzählweisen, Bewusstseinsstrom (*Stream of Consciousness*), knapper, unterkühlter Stil („Eisberg-Theorie“), Kritik am „Amerikanischen Traum“, soziale Not und das Aufblühen afroamerikanischer Literatur (*Harlem Renaissance*).
+* **Wichtige Autoren & Werke:**
+  * **F. Scott Fitzgerald:** *Der große Gatsby* (1925 – Kritik am Materialismus der 1920er)
+  * **Ernest Hemingway:** *Fiesta* (1926), *Wem die Stunde schlägt* (1940)
+  * **William Faulkner:** *Schall und Wahn* (1929 – komplexe Südstaaten-Chroniken)
+  * **John Steinbeck:** *Früchte des Zorns* (1939 – Elend der Wanderarbeiter in der Depression)
+  * **Zora Neale Hurston:** *Vor ihren Augen sahen sie Gott* (1937 – Hauptwerk der Harlem Renaissance)
+  * **John Dos Passos:** *Manhattan Transfer* (1925)
+
+## 5. Nachkriegszeit bis 1980er: Konformitätskritik, Beat Generation und Postmoderne
+
+Nach dem Zweiten Weltkrieg stiegen die USA zur Supermacht auf. In der Literatur standen jedoch oft Entfremdung, Rebellion gegen spießbürgerliche Normen, die Bürgerrechtsbewegung und das Hinterfragen der Realität selbst im Mittelpunkt.
+
+* **Merkmale:** Subkulturelle Rebellion (Beat Generation), ironisches Spiel mit Erzählformen, Metafiktion, schwarzer Humor und Absurdität (Postmoderne) sowie die Etablierung jüdisch-amerikanischer und afroamerikanischer Stimmen im Mainstream.
+* **Wichtige Autoren & Werke:**
+  * **J. D. Salinger:** *Der Fänger im Roggen* (1951 – Kultbuch jugendlicher Entfremdung)
+  * **Ralph Ellison:** *Der unsichtbare Mann* (1952)
+  * **James Baldwin:** *Giovannis Zimmer* (1956), *Gehe hin und verkünde es vom Berge* (1953)
+  * **Jack Kerouac:** *Unterwegs* (*On the Road*, 1957 – Hauptwerk der Beat Generation)
+  * **Harper Lee:** *Wer die Nachtigall stört* (1960)
+  * **Joseph Heller:** *Catch-22* (1961) & **Kurt Vonnegut:** *Schlachthof 5* (1969) – Antikriegssatiren
+  * **Thomas Pynchon:** *Die Enden der Parabel* (1973 – komplexe Postmoderne)
+  * **Philip Roth, Saul Bellow, John Updike:** Chronisten des amerikanischen Mittelstands und jüdisch-amerikanischer Identität
+  * **Toni Morrison:** *Menschenkind* (*Beloved*, 1987 – Aufarbeitung der Sklaverei; Literaturnobelpreis 1993)
+
+## 6. 1990er bis heute: Pluralismus, Diversität und Gegenwartsliteratur
+
+Seit dem Ende des Kalten Krieges ist die US-Belletristik stark durch Globalisierung, Digitalisierung, politische Polarisierung und eine enorme Vielfalt an Perspektiven geprägt.
+
+* **Merkmale:** Fokus auf Identität, Herkunft und Migration (asiatisch-amerikanische, lateinamerikanische, indigene und queere Stimmen), „Hysterischer Realismus“ / Maximalismus, Autofiktion, Klimakrise (Cli-Fi) sowie die Rückkehr zu großen realistischen Gesellschaftsromanen.
+* **Wichtige Autoren & Werke:**
+  * **Don DeLillo:** *Unterwelt* (1997)
+  * **David Foster Wallace:** *Unendlicher Spaß* (*Infinite Jest*, 1996 – monumentale Analyse der Unterhaltungsgesellschaft)
+  * **Jonathan Franzen:** *Die Korrekturen* (2001), *Freedom* (2010 – klassischer Familien- und Gesellschaftsroman)
+  * **Cormac McCarthy:** *Die Straße* (2006 – postapokalyptischer Roman)
+  * **George Saunders:** *Lincoln im Bardo* (2017)
+  * **Colson Whitehead:** *Underground Railroad* (2016)
+  * **Donna Tartt:** *Der Distelfink* (2013)
+  * **Stimmen der Vielfalt & Gegenwart:** **Jhumpa Lahiri**, **Viet Thanh Nguyen** (*Der Sympathisant*), **Ocean Vuong** (*Auf Erden sind wir kurz grandios*), **Louise Erdrich**, **Jesmyn Ward**, **Hanya Yanagihara** (*Ein wenig Leben*), **Ottessa Moshfegh**.
+
+## Zusammenfassende Entwicklungslinie
+
+Während die US-Belletristik im **18. und frühen 19. Jahrhundert** noch darum rang, eine eigene Stimme abseits Europas zu finden und den Mythos des neuen Kontinents zu formen, entwickelte sie sich im **20. Jahrhundert** durch ihre stilistische Innovation (Hemingway, Faulkner) und Gesellschaftskritik zu einer der weltweit einflussreichsten Literaturen. **Heute** zeichnet sie sich vor allem durch ihre Vielstimmigkeit aus, in der der „Amerikanische Traum“ aus unterschiedlichsten kulturellen, ethnischen und sozialen Blickwinkeln kritisch hinterfragt wird.
+"""
+
+
+def clean_markdown(text: str) -> str:
+    # Markdown-Links [Text](URL) -> Text
+    text = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", text)
+    # Rohe URLs entfernen
+    text = re.sub(r"https?://\S+", " ", text)
+    # Markdown-Formatierung (*, #, -, :, etc.) entfernen
+    text = re.sub(r"[#*_`>~]+", " ", text)
+    # Jahreszahlen / reine Zahlen entfernen
+    text = re.sub(r"\b\d+[–/-]?\d*\b", " ", text)
+    return text
+
+
+stopwords_de = {
+    "der", "die", "das", "den", "dem", "des", "ein", "eine", "einer", "eines",
+    "einem", "einen", "und", "oder", "aber", "auch", "als", "am", "an", "auf",
+    "aus", "bei", "bis", "durch", "für", "gegen", "im", "in", "ist", "mit",
+    "nach", "nicht", "noch", "nur", "ob", "ohne", "sehr", "sich", "sie", "so",
+    "über", "um", "vom", "von", "vor", "war", "was", "wenn", "wer", "wie",
+    "wir", "wird", "zu", "zum", "zur", "zwischen", "eher", "ca",
+    "jahrhundert", "jahre", "merkmale", "wichtige", "autoren", "werke", "literatur",
+    "amerikanisch", "amerikanischen", "amerikanische", "usa",
+    "heute", "epochen", "strömungen", "z.b", "u.a", "bzw", "sowie", "etwa",
+    "wurde", "wurden", "stark", "neue", "neuer", "neues", "große", "großen",
+    "zeit", "geschichte", "roman", "romane",
+}
+
+cleaned_text = clean_markdown(md_text)
+
+# Tokenisierung (inkl. Umlaute & Bindestriche)
+tokens = [
+    w.lower()
+    for w in re.findall(r"[A-Za-zÄÖÜäöüß]{3,}(?:-[A-Za-zÄÖÜäöüß]+)*", cleaned_text)
+    if w.lower() not in stopwords_de
+]
+
+freq = Counter(tokens)
+
+wc = WordCloud(
+    width=1400,
+    height=800,
+    background_color=None,  # transparent für Quarto
+    mode="RGBA",
+    colormap="Blues",       # passt zur Blaupalette der USA
+    max_words=120,
+    collocations=False,
+    prefer_horizontal=0.8,
+).generate_from_frequencies(freq)
+
+# Als SVG speichern
+svg_path = "us_literatur_wordcloud.svg"
+svg_content = wc.to_svg(embed_font=True)
+with open(svg_path, "w", encoding="utf-8") as f:
+    f.write(svg_content)
+
+# Anzeige über IPython.display
+# display(SVG(filename=svg_path))
+
+```
+![](us_literatur_wordcloud.svg)
+
+
+Die Entwicklung der US-amerikanischen Belletristik vom 18. Jahrhundert bis heute spiegelt die Geschichte, die gesellschaftlichen Umbrüche und die kulturelle Identitätssuche der Vereinigten Staaten wider. Sie lässt sich grob in folgenden Epochen.
+
+## Epochen-Zeitstrahl
+
+```{python}
+#| echo: false
+#| eval: true
+#| output: false
+
+import graphviz
+# from IPython.display import SVG, display
+
+# Digraph erstellen (Top-to-Bottom Layout)
+dot = graphviz.Digraph(
+    comment="Übersicht Belletristik USA",
+    format="svg"
+)
+
+# Globale Attribute für ein sauberes, modernes Design (ideal für Quarto)
+dot.attr(
+    rankdir="TB",
+    splines="ortho",
+    nodesep="0.4",
+    ranksep="0.6",
+    fontname="Helvetica",
+    bgcolor="transparent"
+)
+
+# Knoten-Design festlegen
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica",
+    fontsize="11",
+    color="#2c3e50",
+    margin="0.2,0.12"
+)
+
+# Kanten-Design festlegen
+dot.attr(
+    "edge",
+    color="#7f8c8d",
+    penwidth="1.5",
+    arrowsize="0.8"
+)
+
+# Knoten definieren (HTML-ähnliche Labels; '&' muss als '&amp;' maskiert werden!)
+epochen = [
+    (
+        "e1",
+        "1. Spätes 18. Jh.: Aufklärung &amp; Revolution",
+        "Vernunft, Tugend, erste Romane\nW. H. Brown · S. Rowson · C. B. Brown",
+        "#e8f4f8"
+    ),
+    (
+        "e2",
+        "2. ca. 1820–1860: Romantik &amp; Transzendentalismus",
+        "Natur, Individualismus, Dark Romanticism\nIrving · Cooper · Thoreau · Hawthorne · Melville · Poe · Stowe",
+        "#d4e6f1"
+    ),
+    (
+        "e3",
+        "3. ca. 1865–1914: Realismus &amp; Naturalismus",
+        "Alltagssprache, Sozialkritik, Regionalismus\nTwain · H. James · Chopin · Crane · London · Dreiser · Wharton",
+        "#a9cce3"
+    ),
+    (
+        "e4",
+        "4. ca. 1914–1945: Moderne &amp; Lost Generation",
+        "Desillusionierung, Eisberg-Theorie, Harlem Renaissance\nFitzgerald · Hemingway · Faulkner · Steinbeck · Hurston",
+        "#7fb3d5"
+    ),
+    (
+        "e5",
+        "5. Nachkriegszeit bis 1980er: Beat &amp; Postmoderne",
+        "Konformitätskritik, Metafiktion, Bürgerrechtsbewegung\nSalinger · Ellison · Baldwin · Kerouac · Vonnegut · Pynchon · Morrison",
+        "#5499c7"
+    ),
+    (
+        "e6",
+        "6. 1990er bis heute: Pluralismus &amp; Gegenwart",
+        "Diversität, Globalisierung, Autofiktion, Cli-Fi\nDeLillo · Wallace · Franzen · McCarthy · Whitehead · Tartt · Vuong",
+        "#2980b9"
+    ),
+]
+
+# Knoten hinzufügen
+for node_id, titel, details, farbe in epochen:
+    # Weißer Text für dunklere Blautöne
+    text_color = "#ffffff" if node_id in ("e5", "e6") else "#1a252f"
+    label = f"<<B>{titel}</B><BR/><FONT POINT-SIZE='9.5'>{details.replace(chr(10), '<BR/>')}</FONT>>"
+    dot.node(node_id, label=label, fillcolor=farbe, fontcolor=text_color)
+
+# Verbindungen (Zeitstrahl) herstellen
+for i in range(len(epochen) - 1):
+    dot.edge(epochen[i][0], epochen[i + 1][0])
+
+# Als SVG speichern (cleanup=True löscht die temporäre DOT-Quelldatei)
+output_filename = "us_literatur_epochen"
+dot.render(output_filename, cleanup=True)
+
+# Anzeige mit IPython.display
+# display(SVG(filename=f"{output_filename}.svg"))
+```
+
+![](us_literatur_epochen.svg){width=90%}
+
 
 ## 1. Spätes 18. Jahrhundert: Aufklärung, Revolution und die ersten Romane
 
@@ -87,43 +358,3 @@ Seit dem Ende des [Kalten Krieges](https://de.wikipedia.org/wiki/Kalter_Krieg) i
 ## Zusammenfassende Entwicklungslinie
 
 Während die US-Belletristik im **18. und frühen 19. Jahrhundert** noch darum rang, eine eigene Stimme abseits Europas zu finden und den Mythos des neuen Kontinents zu formen, entwickelte sie sich im **20. Jahrhundert** durch ihre stilistische Innovation (Hemingway, Faulkner) und Gesellschaftskritik zu einer der weltweit einflussreichsten Literaturen. **Heute** zeichnet sie sich vor allem durch ihre Vielstimmigkeit aus, in der der „Amerikanische Traum“ aus unterschiedlichsten kulturellen, ethnischen und sozialen Blickwinkeln kritisch hinterfragt wird.
-
-## Visualisierung: Epochen-Zeitstrahl
-
-```{python}
-#| echo: false
-#| eval: true
-import graphviz
-
-dot = graphviz.Digraph(comment="Übersicht Belletristik USA", format="svg")
-dot.attr(rankdir="TB", splines="ortho", nodesep="0.4", ranksep="0.6", fontname="Helvetica", bgcolor="transparent")
-dot.attr("node", shape="box", style="rounded,filled", fontname="Helvetica", fontsize="11", color="#2c3e50", margin="0.2,0.12")
-dot.attr("edge", color="#7f8c8d", penwidth="1.5", arrowsize="0.8")
-
-epochen = [
-    ("e1", "1. Spätes 18. Jh.: Aufklärung & Revolution", "Vernunft, Tugend, erste Romane
-W. H. Brown · S. Rowson · C. B. Brown", "#e8f4f8"),
-    ("e2", "2. ca. 1820–1860: Romantik & Transzendentalismus", "Natur, Individualismus, Dark Romanticism
-Irving · Cooper · Thoreau · Hawthorne · Melville · Poe · Stowe", "#d4e6f1"),
-    ("e3", "3. ca. 1865–1914: Realismus & Naturalismus", "Alltagssprache, Sozialkritik, Regionalismus
-Twain · H. James · Chopin · Crane · London · Dreiser · Wharton", "#a9cce3"),
-    ("e4", "4. ca. 1914–1945: Moderne & Lost Generation", "Desillusionierung, Eisberg-Theorie, Harlem Renaissance
-Fitzgerald · Hemingway · Faulkner · Steinbeck · Hurston", "#7fb3d5"),
-    ("e5", "5. Nachkriegszeit bis 1980er: Beat & Postmoderne", "Konformitätskritik, Metafiktion, Bürgerrechtsbewegung
-Salinger · Ellison · Baldwin · Kerouac · Vonnegut · Pynchon · Morrison", "#5499c7"),
-    ("e6", "6. 1990er bis heute: Pluralismus & Gegenwart", "Diversität, Globalisierung, Autofiktion, Cli-Fi
-DeLillo · Wallace · Franzen · McCarthy · Whitehead · Tartt · Vuong", "#2980b9"),
-]
-
-for node_id, titel, details, farbe in epochen:
-    text_color = "#ffffff" if node_id in ("e5", "e6") else "#1a252f"
-    label = f"<<B>{titel}</B><BR/><FONT POINT-SIZE='9.5'>{details.replace(chr(10), '<BR/>')}</FONT>>"
-    dot.node(node_id, label=label, fillcolor=farbe, fontcolor=text_color)
-
-for i in range(len(epochen) - 1):
-    dot.edge(epochen[i][0], epochen[i + 1][0])
-
-dot.render("us_literatur_epochen", cleanup=True)
-```
-
-![](us_literatur_epochen.svg){width=90%}

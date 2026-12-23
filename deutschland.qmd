@@ -1,6 +1,270 @@
 # Deutschland
 
-Die Entwicklung der deutschsprachigen Belletristik vom 18. Jahrhundert bis heute ist geprägt von der späten nationalen Einigung, dem Wechselspiel aus bürgerlicher Innerlichkeit und philosophischer Radikalität sowie den tiefen historischen Zäsuren des 20. Jahrhunderts – insbesondere den beiden Weltkriegen, der Zeit des [Nationalsozialismus](https://de.wikipedia.org/wiki/Nationalsozialismus), der [Teilung Deutschlands](https://de.wikipedia.org/wiki/Deutsche_Teilung) und der [Wiedervereinigung](https://de.wikipedia.org/wiki/Deutsche_Wiedervereinigung). Sie lässt sich grob in folgende Epochen und Strömungen unterteilen:
+```{python}
+#| echo: false
+#| output: false
+
+import re
+from collections import Counter
+import matplotlib.pyplot as plt
+from IPython.display import SVG, display
+from wordcloud import WordCloud
+
+md_text = """
+# Deutschland
+
+Die Entwicklung der deutschsprachigen Belletristik vom 18. Jahrhundert bis heute ist geprägt von der späten nationalen Einigung, dem Wechselspiel aus bürgerlicher Innerlichkeit und philosophischer Radikalität sowie den tiefen historischen Zäsuren des 20. Jahrhunderts – insbesondere den beiden Weltkriegen, der Zeit des Nationalsozialismus, der Teilung Deutschlands und der Wiedervereinigung. Sie lässt sich grob in folgende Epochen und Strömungen unterteilen:
+
+## 1. 18. Jahrhundert: Aufklärung, Empfindsamkeit und Sturm und Drang
+
+Im 18. Jahrhundert emanzipierte sich die deutschsprachige Literatur vom Vorbild der französischen Klassik und entwickelte sich zu einer eigenständigen bürgerlichen Literatur. Vernunft, religiöse Toleranz und Gefühlskultur lösten die höfische Repräsentation ab.
+
+* **Merkmale:** Vernunftglauben, Erziehungsgedanke, Toleranz, bürgerliches Trauerspiel (Aufklärung); innige Gefühlskultur (Empfindsamkeit); Rebellion gegen Autoritäten und Verehrung des „Originalgenies“ (Sturm und Drang).
+* **Wichtige Autoren & Werke:**
+  * **Gotthold Ephraim Lessing:** *Emilia Galotti* (1772), *Nathan der Weise* (1779)
+  * **Christoph Martin Wieland:** *Geschichte des Agathon* (1766/67 – früher Bildungsroman)
+  * **Johann Wolfgang von Goethe:** *Die Leiden des jungen Werthers* (1774)
+  * **Friedrich Schiller:** *Die Räuber* (1781), *Kabale und Liebe* (1784)
+  * **Sophie von La Roche:** *Geschichte des Fräuleins von Sternheim* (1771)
+
+## 2. Um 1800 bis ca. 1830: Weimarer Klassik und Romantik
+
+Als Reaktion auf die Französische Revolution und die gesellschaftlichen Umbrüche entstanden parallel zwei prägende Strömungen: das harmonische Humanitätsideal der Klassik und die entgrenzte Phantasie der Romantik.
+
+* **Merkmale:** Harmonie, Maß, Bildung und Humanität (Weimarer Klassik); Hinwendung zum Unbewussten, zu Traum, Nacht, Mittelalter, Volksmärchen und „Universalpoesie“ (Romantik).
+* **Wichtige Autoren & Werke:**
+  * **Johann Wolfgang von Goethe:** *Wilhelm Meisters Lehrjahre* (1795/96), *Faust. Eine Tragödie* (1808)
+  * **Friedrich Schiller:** *Wallenstein* (1800), *Wilhelm Tell* (1804)
+  * **Friedrich Hölderlin:** *Hyperion* (1797/99) & **Heinrich von Kleist:** *Michael Kohlhaas* (1810), *Der zerbrochne Krug* (1808)
+  * **Novalis:** *Heinrich von Ofterdingen* (1802)
+  * **E. T. A. Hoffmann:** *Der Sandmann* (1816 – Schwarze Romantik)
+  * **Joseph von Eichendorff:** *Aus dem Leben eines Taugenichts* (1826)
+  * **Brüder Grimm:** *Kinder- und Hausmärchen* (ab 1812)
+
+## 3. 19. Jahrhundert: Biedermeier, Vormärz, Realismus und Naturalismus
+
+Zwischen politischer Restauration nach dem Wiener Kongress, der Revolution von 1848/49 und der späten Industrialisierung schwankte die Literatur zwischen politischer Anklage, privatem Rückzug und präziser Alltagsbeobachtung.
+
+* **Merkmale:** Rückzug ins Private (Biedermeier); politische Kampf- und Freiheitsliteratur (Vormärz / Junges Deutschland); verklärende Alltags- und Gesellschaftsdarstellung (Poetischer Realismus); ungeschönte Milieustudien (Naturalismus).
+* **Wichtige Autoren & Werke:**
+  * **Georg Büchner:** *Woyzeck* (Fragment, 1836/37), *Dantons Tod* (1835)
+  * **Heinrich Heine:** *Deutschland. Ein Wintermärchen* (1844)
+  * **Annette von Droste-Hülshoff:** *Die Judenbuche* (1842)
+  * **Theodor Storm:** *Der Schimmelreiter* (1888)
+  * **Gottfried Keller** (Schweiz): *Der grüne Heinrich* (1854/55)
+  * **Theodor Fontane:** *Effi Briest* (1894/95 – Höhepunkt des Gesellschaftsromans)
+  * **Gerhart Hauptmann:** *Die Weber* (1892; Literaturnobelpreis 1912)
+
+## 4. 1900–1945: Klassische Moderne, Weimarer Republik und Exil
+
+Um die Jahrhundertwende und in der Weimarer Republik erlebte die deutschsprachige Literatur eine enorme stilistische Vielfalt, die 1933 durch die Machtübernahme der Nationalsozialisten, Bücherverbrennungen und massenhafte Vertreibung jäh zerschlagen wurde.
+
+* **Merkmale:** Sprachkrise und Ich-Verlust, Expressionismus (Großstadt, Apokalypse, Entfremdung), Neue Sachlichkeit, Exilliteratur und „Innere Emigration“.
+* **Wichtige Autoren & Werke:**
+  * **Thomas Mann:** *Buddenbrooks* (1901), *Der Zauberberg* (1924; Literaturnobelpreis 1929)
+  * **Franz Kafka:** *Die Verwandlung* (1915), *Der Process* (postum 1925)
+  * **Alfred Döblin:** *Berlin Alexanderplatz* (1929)
+  * **Hermann Hesse:** *Der Steppenwolf* (1927; Literaturnobelpreis 1946)
+  * **Robert Musil** (Österreich): *Der Mann ohne Eigenschaften* (1930–1943)
+  * **Bertolt Brecht:** *Die Dreigroschenoper* (1928), *Mutter Courage und ihre Kinder* (1941)
+  * **Erich Maria Remarque:** *Im Westen nichts Neues* (1929)
+  * **Anna Seghers:** *Das siebte Kreuz* (1942) & **Irmgard Keun:** *Das kunstseidene Mädchen* (1932)
+
+## 5. 1945–1989: Trümmerliteratur, Gruppe 47, BRD und DDR
+
+Nach dem Zweiten Weltkrieg und dem Holocaust stand die Literatur vor der Aufgabe eines sprachlichen Neuanfangs. Bis 1989 entwickelte sie sich in zwei getrennten deutschen Staaten mit sehr unterschiedlichen Bedingungen weiter.
+
+* **Merkmale:** Kahlschlag- und Trümmerliteratur, Aufarbeitung der Schuld durch die Gruppe 47, Neue Subjektivität und Postmoderne im Westen; Sozialistischer Realismus, Zensur und subtile Systemkritik in der DDR-Literatur.
+* **Wichtige Autoren & Werke:**
+  * **Wolfgang Borchert:** *Draußen vor der Tür* (1947)
+  * **Heinrich Böll:** *Ansichten eines Clowns* (1963; Literaturnobelpreis 1972)
+  * **Günter Grass:** *Die Blechtrommel* (1959; Literaturnobelpreis 1999)
+  * **Ingeborg Bachmann** (Österreich: *Malina*, 1971) & **Paul Celan** (*Todesfuge*)
+  * **Max Frisch** (*Homo faber*, 1957) & **Friedrich Dürrenmatt** (*Die Physiker*, 1962 – Schweiz)
+  * **Christa Wolf:** *Der geteilte Himmel* (1963), *Kassandra* (1983)
+  * **Uwe Johnson:** *Jahrestage* (1970–1983)
+  * **Patrick Süskind:** *Das Parfum* (1985)
+
+## 6. 1990er bis heute: Wenderoman, Pop-Literatur und Postmigrantische Gegenwart
+
+Seit der Wiedervereinigung hat sich die deutschsprachige Literatur stark pluralisiert: Neben die Aufarbeitung von DDR- und NS-Vergangenheit traten Popliteratur, eine neue Erzählfreude sowie zunehmend postmigrantische und globale Perspektiven.
+
+* **Merkmale:** Wendeliteratur, Rückkehr des realistischen Erzählens, Autofiktion, ökologische und soziale Krisen sowie starke Stimmen mit Migrations- und Familiengeschichten jenseits des klassischen Kanons.
+* **Wichtige Autoren & Werke:**
+  * **Bernhard Schlink:** *Der Vorleser* (1995)
+  * **W. G. Sebald:** *Austerlitz* (2001)
+  * **Christian Kracht:** *Faserland* (1995 – Popliteratur)
+  * **Herta Müller:** *Atemschaukel* (2009; Literaturnobelpreis 2009)
+  * **Daniel Kehlmann:** *Die Vermessung der Welt* (2005)
+  * **Juli Zeh:** *Unterleuten* (2016)
+  * **Jenny Erpenbeck:** *Heimsuchung* (2008), *Kairos* (2021)
+  * **Saša Stanišić** (*Herkunft*, 2019), **Fatma Aydemir** (*Dschinns*, 2022), **Lutz Seiler** (*Kruso*, 2014) & **Emine Sevgi Özdamar**
+"""
+
+
+def clean_markdown(text: str) -> str:
+    # Markdown-Links [Text](URL) -> Text
+    text = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", text)
+    # Rohe URLs entfernen
+    text = re.sub(r"https?://\S+", " ", text)
+    # Markdown-Formatierung (*, #, -, :, etc.) entfernen
+    text = re.sub(r"[#*_`>~]+", " ", text)
+    # Jahreszahlen / reine Zahlen entfernen
+    text = re.sub(r"\b\d+[–/-]?\d*\b", " ", text)
+    return text
+
+
+stopwords_de = {
+    "der", "die", "das", "den", "dem", "des", "ein", "eine", "einer", "eines",
+    "einem", "einen", "und", "oder", "aber", "auch", "als", "am", "an", "auf",
+    "aus", "bei", "bis", "durch", "für", "gegen", "im", "in", "ist", "mit",
+    "nach", "nicht", "noch", "nur", "ob", "ohne", "sehr", "sich", "sie", "so",
+    "über", "um", "und", "vom", "von", "vor", "war", "was", "wenn", "wer",
+    "wie", "wir", "wird", "zu", "zum", "zur", "zwischen", "im", "eher", "ca",
+    "jahrhundert", "jahre", "merkmale", "wichtige", "autoren", "werke", "literatur",
+    "deutsch", "deutschsprachigen", "deutschsprachige", "deutschen", "deutschland",
+    "heute", "epochen", "strömungen", "z.b", "u.a", "bzw", "sowie", "etwa",
+    "wurde", "wurden", "stark", "neue", "neuer", "neues", "große", "großen",
+    "zeit", "geschichte", "schweiz", "österreich", "postum", "fragment",
+}
+
+cleaned_text = clean_markdown(md_text)
+
+# Tokenisierung (inkl. Umlaute & Bindestriche in Wörtern)
+tokens = [
+    w.lower()
+    for w in re.findall(r"[A-Za-zÄÖÜäöüß]{3,}(?:-[A-Za-zÄÖÜäöüß]+)*", cleaned_text)
+    if w.lower() not in stopwords_de
+]
+
+freq = Counter(tokens)
+
+wc = WordCloud(
+    width=1400,
+    height=800,
+    background_color=None,  # transparent für Quarto
+    mode="RGBA",
+    colormap="YlOrBr",      # passt zur Gold-/Bernstein-Palette von Deutschland
+    max_words=120,
+    collocations=False,
+    prefer_horizontal=0.8,
+).generate_from_frequencies(freq)
+
+# Als SVG speichern
+svg_path = "de_literatur_wordcloud.svg"
+svg_content = wc.to_svg(embed_font=True)
+with open(svg_path, "w", encoding="utf-8") as f:
+    f.write(svg_content)
+
+# Anzeige über IPython.display
+display(SVG(filename=svg_path))
+```
+
+![](de_literatur_wordcloud.svg)
+
+Die Entwicklung der deutschsprachigen Belletristik vom 18. Jahrhundert bis heute ist geprägt von der späten nationalen Einigung, dem Wechselspiel aus bürgerlicher Innerlichkeit und philosophischer Radikalität sowie den tiefen historischen Zäsuren des 20. Jahrhunderts – insbesondere den beiden Weltkriegen, der Zeit des [Nationalsozialismus](https://de.wikipedia.org/wiki/Nationalsozialismus), der [Teilung Deutschlands](https://de.wikipedia.org/wiki/Deutsche_Teilung) und der [Wiedervereinigung](https://de.wikipedia.org/wiki/Deutsche_Wiedervereinigung). Sie lässt sich grob in folgende Epochen und Strömungen unterteilen.
+
+```{python}
+#| echo: false
+#| eval: true
+#| output: false
+
+import graphviz
+# from IPython.display import SVG, display
+
+# Digraph erstellen (Top-to-Bottom Layout)
+dot = graphviz.Digraph(
+    comment="Übersicht Belletristik Deutschland",
+    format="svg"
+)
+
+# Globale Attribute für ein sauberes, modernes Design (ideal für Quarto)
+dot.attr(
+    rankdir="TB",
+    splines="ortho",
+    nodesep="0.4",
+    ranksep="0.6",
+    fontname="Helvetica",
+    bgcolor="transparent"
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica",
+    fontsize="11",
+    color="#7d6608",
+    margin="0.2,0.12"
+)
+
+dot.attr(
+    "edge",
+    color="#7f8c8d",
+    penwidth="1.5",
+    arrowsize="0.8"
+)
+
+# Knoten definieren (HTML-ähnliche Labels für Titel + Untertitel/Autoren)
+epochen = [
+    (
+        "d1",
+        "1. 18. Jh.: Aufklärung, Empfindsamkeit &amp; Sturm und Drang",
+        "Vernunft, Toleranz, Gefühlskultur, Originalgenie\nLessing · Wieland · Goethe (Werther) · Schiller · La Roche",
+        "#fef9e7"
+    ),
+    (
+        "d2",
+        "2. um 1800–1830: Weimarer Klassik &amp; Romantik",
+        "Humanitätsideal, Harmonie, Traum, Nacht &amp; Mittelalter\nGoethe · Schiller · Hölderlin · Kleist · Novalis · E. T. A. Hoffmann · Eichendorff · Grimm",
+        "#fcf3cf"
+    ),
+    (
+        "d3",
+        "3. 19. Jh.: Biedermeier, Vormärz, Realismus &amp; Naturalismus",
+        "Restauration, Freiheitskampf, Alltag &amp; Milieustudien\nBüchner · Heine · Droste-Hülshoff · Storm · Keller · Fontane · Hauptmann",
+        "#f9e79f"
+    ),
+    (
+        "d4",
+        "4. 1900–1945: Klassische Moderne, Weimar &amp; Exil",
+        "Sprachkrise, Expressionismus, Neue Sachlichkeit, Vertreibung\nT. Mann · Kafka · Döblin · Hesse · Musil · Brecht · Remarque · Seghers · Keun",
+        "#f7dc6f"
+    ),
+    (
+        "d5",
+        "5. 1945–1989: Trümmerliteratur, Gruppe 47, BRD &amp; DDR",
+        "Neuanfang, Schuldaufarbeitung, Postmoderne, geteilte Literatur\nBorchert · Böll · Grass · Bachmann · Celan · Frisch · Dürrenmatt · Wolf · Johnson",
+        "#d4ac0d"
+    ),
+    (
+        "d6",
+        "6. 1990er bis heute: Wenderoman, Pop &amp; Gegenwart",
+        "Wiedervereinigung, Autofiktion, postmigrantische Stimmen\nSchlink · Sebald · Kracht · H. Müller · Kehlmann · Zeh · Erpenbeck · Stanišić · Aydemir",
+        "#9a7d0a"
+    ),
+]
+
+# Knoten hinzufügen
+for node_id, titel, details, farbe in epochen:
+    # Weißer Text für dunklere Gold-/Brauntöne
+    text_color = "#ffffff" if node_id in ("d5", "d6") else "#2c2205"
+    label = f"<<B>{titel}</B><BR/><FONT POINT-SIZE='9.5'>{details.replace(chr(10), '<BR/>')}</FONT>>"
+    dot.node(node_id, label=label, fillcolor=farbe, fontcolor=text_color)
+
+# Verbindungen (Zeitstrahl) herstellen
+for i in range(len(epochen) - 1):
+    dot.edge(epochen[i][0], epochen[i + 1][0])
+
+# Als SVG speichern (cleanup=True löscht die temporäre DOT-Quelldatei)
+output_filename = "de_literatur_epochen"
+dot.render(output_filename, cleanup=True)
+
+# Anzeige mit IPython.display
+# display(SVG(filename=f"{output_filename}.svg"))
+```
+
+![](de_literatur_epochen.svg){width=90%}
 
 ## 1. 18. Jahrhundert: Aufklärung, Empfindsamkeit und Sturm und Drang
 
@@ -90,43 +354,3 @@ Seit der [Wiedervereinigung](https://de.wikipedia.org/wiki/Deutsche_Wiederverein
 ## Zusammenfassende Entwicklungslinie
 
 Ausgehend von der **Aufklärung**, **Klassik** und **Romantik** prägte die deutschsprachige Literatur zunächst vor allem philosophische Tiefe, Innerlichkeit und den Bildungsroman. Nach den Brüchen der **Moderne**, des **Exils** und der **Nachkriegszeit** in zwei deutschen Staaten entwickelte sie sich **heute** zu einer offenen, international vernetzten und stilistisch breiten Gegenwartsliteratur, die deutsche Geschichte, Identität und gesellschaftlichen Wandel aus vielfältigen Perspektiven beleuchtet.
-
-## Visualisierung: Epochen-Zeitstrahl
-
-```{python}
-#| echo: false
-#| eval: true
-import graphviz
-
-dot = graphviz.Digraph(comment="Übersicht Belletristik Deutschland", format="svg")
-dot.attr(rankdir="TB", splines="ortho", nodesep="0.4", ranksep="0.6", fontname="Helvetica", bgcolor="transparent")
-dot.attr("node", shape="box", style="rounded,filled", fontname="Helvetica", fontsize="11", color="#7d6608", margin="0.2,0.12")
-dot.attr("edge", color="#7f8c8d", penwidth="1.5", arrowsize="0.8")
-
-epochen = [
-    ("d1", "1. 18. Jh.: Aufklärung, Empfindsamkeit & Sturm und Drang", "Vernunft, Toleranz, Gefühlskultur, Originalgenie
-Lessing · Wieland · Goethe (Werther) · Schiller · La Roche", "#fef9e7"),
-    ("d2", "2. um 1800–1830: Weimarer Klassik & Romantik", "Humanitätsideal, Harmonie, Traum, Nacht & Mittelalter
-Goethe · Schiller · Hölderlin · Kleist · Novalis · E. T. A. Hoffmann · Eichendorff · Grimm", "#fcf3cf"),
-    ("d3", "3. 19. Jh.: Biedermeier, Vormärz, Realismus & Naturalismus", "Restauration, Freiheitskampf, Alltag & Milieustudien
-Büchner · Heine · Droste-Hülshoff · Storm · Keller · Fontane · Hauptmann", "#f9e79f"),
-    ("d4", "4. 1900–1945: Klassische Moderne, Weimar & Exil", "Sprachkrise, Expressionismus, Neue Sachlichkeit, Vertreibung
-T. Mann · Kafka · Döblin · Hesse · Musil · Brecht · Remarque · Seghers · Keun", "#f7dc6f"),
-    ("d5", "5. 1945–1989: Trümmerliteratur, Gruppe 47, BRD & DDR", "Neuanfang, Schuldaufarbeitung, Postmoderne, geteilte Literatur
-Borchert · Böll · Grass · Bachmann · Celan · Frisch · Dürrenmatt · Wolf · Johnson", "#d4ac0d"),
-    ("d6", "6. 1990er bis heute: Wenderoman, Pop & Gegenwart", "Wiedervereinigung, Autofiktion, postmigrantische Stimmen
-Schlink · Sebald · Kracht · H. Müller · Kehlmann · Zeh · Erpenbeck · Stanišić · Aydemir", "#9a7d0a"),
-]
-
-for node_id, titel, details, farbe in epochen:
-    text_color = "#ffffff" if node_id in ("d5", "d6") else "#2c2205"
-    label = f"<<B>{titel}</B><BR/><FONT POINT-SIZE='9.5'>{details.replace(chr(10), '<BR/>')}</FONT>>"
-    dot.node(node_id, label=label, fillcolor=farbe, fontcolor=text_color)
-
-for i in range(len(epochen) - 1):
-    dot.edge(epochen[i][0], epochen[i + 1][0])
-
-dot.render("de_literatur_epochen", cleanup=True)
-```
-
-![](de_literatur_epochen.svg){width=90%}

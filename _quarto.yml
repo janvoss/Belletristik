@@ -5,8 +5,8 @@ project:
 book:
   title: "Belletristik vom 18. Jahrhundert bis heute"
   subtitle: "Ein vergleichender Überblick: USA, Frankreich, UK & Irland, Deutschland"
-  author: "Prof. Dr. Jan S. Voßwinkel"
-  date: today
+  author: "Jan S. Voßwinkel"
+#  date: today
   chapters:
     - index.qmd
     - usa.qmd
@@ -24,7 +24,7 @@ format:
     toc: true
     toc-depth: 3
     number-sections: true
-    code-fold: true
+    code-fold: false
   typst:
     toc: true
     number-sections: true

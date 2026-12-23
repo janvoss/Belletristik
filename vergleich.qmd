@@ -1,35 +1,306 @@
 # Vergleichende Zusammenfassung
 
-Der Vergleich der Belletristik in den **USA**, **Frankreich**, **Großbritannien und Irland** sowie **Deutschland** zeigt, wie eng literarische Formensprachen mit politischer Verfasstheit, Staatsbildung und historischen Brüchen verknüpft sind. Während alle vier Räume im 18. Jahrhundert den bürgerlichen Roman und die Aufklärung verarbeiten, entwickeln sie im 19. und 20. Jahrhundert deutlich unterschiedliche Schwerpunkte – bevor sie in der Gegenwart wieder stärker konvergieren.
+```{python}
+#| echo: false
+#| output: false
+
+from collections import Counter
+import re
+# from IPython.display import SVG, display
+from wordcloud import WordCloud
+
+md_text = """
+# Vergleichende Zusammenfassung: Belletristik im 18. Jahrhundert bis heute
+
+Der Vergleich der Belletristik in den USA, Frankreich, Großbritannien und Irland sowie Deutschland zeigt, wie eng literarische Formensprachen mit politischer Verfasstheit, Staatsbildung und historischen Brüchen verknüpft sind. Während alle vier Räume im 18. Jahrhundert den bürgerlichen Roman und die Aufklärung verarbeiten, entwickeln sie im 19. und 20. Jahrhundert deutlich unterschiedliche Schwerpunkte – bevor sie in der Gegenwart wieder stärker konvergieren.
 
 ## 1. 18. Jahrhundert: Aufklärung, Emanzipation und Gattungsbildung
+
+* UK & Irland: Der Roman etabliert sich früh als bürgerliche Leitgattung (Daniel Defoe, Samuel Richardson, Henry Fielding), ergänzt durch scharfe Satire (Jonathan Swift) und frühe Gothic Fiction (Horace Walpole).
+* Frankreich: Literatur und Philosophie verschmelzen im Siècle des Lumières zur politischen Kritik an Absolutismus und Kirche (Voltaire, Montesquieu, Jean-Jacques Rousseau, Denis Diderot).
+* Deutschland: Die Emanzipation von der französischen Klassik erfolgt vor allem über Drama, Aufklärung und Gefühlskultur (Gotthold Ephraim Lessing, Johann Wolfgang von Goethe, Friedrich Schiller).
+* USA: Nach der Unabhängigkeit überwiegen zunächst politische Texte; der eigenständige Roman entsteht spät und tastend an europäischen Vorbildern entlang (William Hill Brown, Charles Brockden Brown).
+
+## 2. 19. Jahrhundert: Mythenbildung, Gesellschaftsroman und Realismus
+
+* Frankreich: Wird zum Laboratorium des modernen Gesellschafts- und Milieurealismus (Honoré de Balzac, Gustave Flaubert, Émile Zola) sowie der symbolistischen Lyrik (Charles Baudelaire).
+* UK & Irland: Verbindet den großen viktorianischen Entwicklungs- und Sozialroman (Charles Dickens, George Eliot) mit Ästhetizismus (Oscar Wilde) und den Spannungen der irischen Frage.
+* Deutschland: Oszilliert zwischen Klassik, Romantik, Vormärz und bürgerlichem Realismus (Theodor Fontane), bleibt aber stärker als Frankreich im Bildungs- und Innerlichkeitsdiskurs verankert.
+* USA: Sucht nach dem Bruch mit Europa eigene Gründungsmythen – zwischen Natur-Transzendentalismus, Dark Romanticism (Edgar Allan Poe, Herman Melville) und der Auseinandersetzung mit Sklaverei und Bürgerkrieg (Mark Twain).
+
+## 3. Erste Hälfte des 20. Jahrhunderts: Moderne, Avantgarde und Katastrophen
+
+* Frankreich & UK/Irland: Paris, London und Dublin werden zu Zentren formaler Radikalisierung – von Marcel Proust und dem Surrealismus bis zu James Joyce und Virginia Woolf.
+* USA: Die Zwischenkriegszeit verdichtet Stil- und Erzählrevolutionen (Stream of Consciousness, „Eisberg-Theorie“) mit der Vermessung des American Dream und der Harlem Renaissance (F. Scott Fitzgerald, Ernest Hemingway, William Faulkner).
+* Deutschland: Erlebt eine extrem dichte Moderne in der Weimarer Republik, bevor Nationalsozialismus, Bücherverbrennungen und Exil den Zusammenhang abrupt zerreißen.
+
+## 4. Nachkriegszeit bis 1980er: Systemkritik, Dekolonisierung und Teilung
+
+* Deutschland: Die Zäsur von 1945 führt zu Trümmerliteratur, Schuldaufarbeitung und ab 1949 zu zwei getrennten Literaturen in BRD und DDR.
+* Frankreich: Macht den Intellektuellen zum öffentlichen Leitbild – geprägt von Existenzialismus, absurdem Theater und dem Nouveau Roman.
+* UK & Irland: Verarbeitet den Verlust des Empire, die Troubles in Nordirland und den Aufstieg postkolonialer Stimmen im Kanon (Salman Rushdie, Kazuo Ishiguro, Seamus Heaney).
+* USA: Kombiniert Konformitäts- und Kriegssatire mit Postmoderne sowie der Sichtbarmachung afroamerikanischer und jüdisch-amerikanischer Perspektiven (Toni Morrison, Philip Roth).
+
+## 5. 1990er bis heute: Pluralismus, Autofiktion und globale Verflechtung
+
+In allen vier Räumen dominiert heute eine multiperspektivische Gegenwartsliteratur, die nationale Kanones aufbricht:
+
+* Gemeinsamkeiten: Rückkehr zu großen Gesellschafts- und Familienromanen, Autofiktion, Klimakrise sowie Stimmen von Migration, Diaspora und Geschlechterdiversität.
+* Länderspezifische Akzente: Frankreich schärft Klassen- und Gesellschaftsdiagnosen (u. a. Annie Ernaux), UK & Irland verbinden regionale Revitalisierung (Schottland, Irland) mit Post-Brexit-Debatten, Deutschland verhandelt Wendegeschichte und postmigrantische Realitäten, und die USA spiegeln kulturelle und politische Polarisierung in maximalistischer wie intimer Form.
+
+| Dimension | USA | Frankreich | UK & Irland | Deutschland |
+| :--- | :--- | :--- | :--- | :--- |
+| Gründungsprofil | Frontier, Mythos, Demokratie | Aufklärung, Philosophie, Salon | Bürgerlicher Roman, Satire, Empire | Bildung, Innerlichkeit, Drama |
+| 19.-Jh.-Schwerpunkt | Romantik, Sklaverei, Realismus | Realismus, Naturalismus, Symbolismus | Viktorianismus, Ästhetizismus | Klassik, Romantik, Vormärz, Realismus |
+| 20.-Jh.-Zäsur | Krise des American Dream | Kriege, Dekolonisierung, Theorie | Empire-Verlust, Troubles | NS-Bruch, Exil, Teilung (BRD/DDR) |
+| Gegenwartstrend | Pluralismus, Polarisierung, Cli-Fi | Autofiktion, Frankophonie | Regionalboom, Post-Brexit | Wendeliteratur, Postmigrantik |
+"""
+
+
+def clean_markdown(text: str) -> str:
+    text = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", text)
+    text = re.sub(r"https?://\S+", " ", text)
+    text = re.sub(r"[|#*_`>~:-]+", " ", text)
+    text = re.sub(r"\b\d+[–/-]?\d*\b", " ", text)
+    return text
+
+
+stopwords_de = {
+    "der", "die", "das", "den", "dem", "des", "ein", "eine", "einer", "eines",
+    "einem", "einen", "und", "oder", "aber", "auch", "als", "am", "an", "auf",
+    "aus", "bei", "bis", "durch", "für", "gegen", "im", "in", "ist", "mit",
+    "nach", "nicht", "noch", "nur", "ob", "ohne", "sehr", "sich", "sie", "so",
+    "über", "um", "vom", "von", "vor", "war", "was", "wenn", "wer", "wie",
+    "wir", "wird", "zu", "zum", "zur", "zwischen", "eher", "ca",
+    "jahrhundert", "jahre", "merkmale", "wichtige", "autoren", "werke", "literatur",
+    "heute", "epochen", "strömungen", "z.b", "u.a", "bzw", "sowie", "etwa",
+    "wurde", "wurden", "stark", "neue", "neuer", "neues", "große", "großen",
+    "zeit", "geschichte", "roman", "romane", "dimension", "räumen", "räume",
+}
+
+cleaned_text = clean_markdown(md_text)
+
+tokens = [
+    w.lower()
+    for w in re.findall(r"[A-Za-zÀ-ÿ]{3,}(?:-[A-Za-zÀ-ÿ]+)*", cleaned_text)
+    if w.lower() not in stopwords_de
+]
+
+freq = Counter(tokens)
+
+wc = WordCloud(
+    width=1400,
+    height=800,
+    background_color=None,
+    mode="RGBA",
+    colormap="viridis",     # neutral-übergreifend für alle vier Literaturräume
+    max_words=130,
+    collocations=False,
+    prefer_horizontal=0.8,
+).generate_from_frequencies(freq)
+
+svg_path = "vergleich_literatur_wordcloud.svg"
+svg_content = wc.to_svg(embed_font=True)
+with open(svg_path, "w", encoding="utf-8") as f:
+    f.write(svg_content)
+
+# display(SVG(filename=svg_path))
+```
+
+
+![](vergleich_literatur_wordcloud.svg)
+
+
+Der Vergleich der Belletristik in den **USA**, **Frankreich**, **Großbritannien und Irland** sowie **Deutschland** zeigt, wie eng literarische Formensprachen mit politischer Verfasstheit, Staatsbildung und historischen Brüchen verknüpft sind. Während alle vier Räume im 18. Jahrhundert den bürgerlichen Roman und die Aufklärung verarbeiten, entwickeln sie im 19. und 20. Jahrhundert deutlich unterschiedliche Schwerpunkte – bevor sie in der Gegenwart wieder stärker konvergieren.
+
+```{python}
+#| echo: false
+#| eval: true
+#| output: false
+import graphviz
+
+import graphviz
+import html
+# from IPython.display import SVG, display
+
+SHOW_EDGES = True  # Auf False setzen, falls nur die Matrix ohne Pfeile gewünscht ist
+
+dot = graphviz.Digraph(
+    comment="Vergleich Belletristik USA, Frankreich, UK & Irland, Deutschland",
+    format="svg",
+)
+
+dot.attr(
+    rankdir="TB",
+    newrank="true",
+    splines="polyline",
+    nodesep="0.25",
+    ranksep="0.4",
+    fontname="Helvetica",
+    bgcolor="transparent",
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica",
+    fontsize="10",
+    margin="0.16,0.10",
+)
+
+dot.attr(
+    "edge",
+    color="#7f8c8d",
+    penwidth="1.2",
+    arrowsize="0.7",
+)
+
+epochen = [
+    ("p1", "18. Jh.", "Aufklärung &amp; Gattungsbildung"),
+    ("p2", "19. Jh.", "Mythen, Realismus &amp; Sozialkritik"),
+    ("p3", "Frühes 20. Jh.", "Moderne, Avantgarde &amp; Brüche"),
+    ("p4", "Nachkriegszeit–1980er", "Systemkritik &amp; Dekolonisierung"),
+    ("p5", "1990er–heute", "Pluralismus &amp; Autofiktion"),
+]
+
+laender = [
+    ("us", "USA", "#2980b9", "#d4e6f1", "#1a252f", [
+        "Politische Texte, frühe Romane\n(W. H. Brown, C. B. Brown)",
+        "Transzendentalismus, Dark Romanticism,\nSklaverei &amp; Bürgerkrieg (Poe, Twain)",
+        "Lost Generation, Harlem Renaissance,\nAmerican Dream (Fitzgerald, Hemingway)",
+        "Konformitätskritik, Postmoderne,\nMinderheitenstimmen (Morrison, Roth)",
+        "Pluralismus, Polarisierung,\nMaximalismus &amp; Cli-Fi",
+    ]),
+    ("fr", "Frankreich", "#a93226", "#f2d7d5", "#2c1e1c", [
+        "Siècle des Lumières, Philosophie &amp;\nGesellschaftskritik (Voltaire, Rousseau)",
+        "Gesellschafts- &amp; Milieurealismus,\nSymbolismus (Balzac, Flaubert, Zola)",
+        "Zentrum der Avantgarde, Proust,\nSurrealismus (Breton)",
+        "Intellektuelle, Existenzialismus,\nAbsurdes Theater, Nouveau Roman",
+        "Klassen- &amp; Gesellschaftsdiagnosen,\nAutofiktion, Frankophonie (Ernaux)",
+    ]),
+    ("uk", "UK &amp; Irland", "#1e8449", "#d4efdf", "#143020", [
+        "Bürgerlicher Roman, Satire,\nfrühe Gothic Fiction (Defoe, Swift)",
+        "Viktorianismus, Ästhetizismus,\nIrische Frage (Dickens, Wilde)",
+        "Moderne &amp; Irische Renaissance\n(Joyce, Woolf, Yeats)",
+        "Empire-Verlust, Troubles,\nPostkolonialismus (Rushdie, Heaney)",
+        "Regionalboom (Schottland, Irland),\nDiversität, Post-Brexit",
+    ]),
+    ("de", "Deutschland", "#9a7d0a", "#fcf3cf", "#2c2205", [
+        "Emanzipation über Drama, Aufklärung\n&amp; Sturm und Drang (Lessing, Schiller)",
+        "Klassik, Romantik, Vormärz,\nbürgerlicher Realismus (Fontane)",
+        "Weimarer Moderne, dann NS-Bruch,\nBücherverbrennungen &amp; Exil",
+        "Trümmerliteratur, Gruppe 47,\ngeteilte Literatur (BRD &amp; DDR)",
+        "Wendeliteratur, Autofiktion,\npostmigrantische Gegenwart",
+    ]),
+]
+
+# 1. Kopfzeile
+with dot.subgraph(name="cluster_header") as c:
+    c.attr(rank="same", style="invis")
+    c.node(
+        "col_epoche",
+        "<<B>Epoche / Achse</B>>",
+        group="col_epoche",
+        width="2.3",
+        fixedsize="false",
+        fillcolor="#eaecee",
+        color="#566573",
+        fontcolor="#1c2833",
+    )
+    for code, name, hdr_bg, _, _, _ in laender:
+        # Da wir bereits HTML-Entitäten in den Sendernamen verwenden (z.B. UK &amp; Irland),
+        # formatieren wir das Label direkt ohne nochmaliges Escaping, welches das '&' zerstören würde.
+        c.node(
+            f"hdr_{code}",
+            f"<<B>{name}</B>>",
+            group=f"col_{code}",
+            width="2.8",
+            fixedsize="false",
+            fillcolor=hdr_bg,
+            color=hdr_bg,
+            fontcolor="#ffffff",
+        )
+
+# 2. Zeilen je Epoche
+for idx, (pid, pzeit, pthema) in enumerate(epochen):
+    with dot.subgraph(name=f"cluster_row_{idx}") as r:
+        r.attr(rank="same", style="invis")
+        r.node(
+            pid,
+            f"<<B>{pzeit}</B><BR/><FONT POINT-SIZE=\'9\'>{pthema}</FONT>>",
+            group="col_epoche",
+            width="2.3",
+            fillcolor="#f8f9f9",
+            color="#566573",
+            fontcolor="#1c2833",
+        )
+        for code, _, _, cell_bg, txt_color, texts in laender:
+            nid = f"{code}_{idx}"
+            body = texts[idx].replace("\n", "<BR/>")
+            r.node(
+                nid,
+                f"<<FONT POINT-SIZE=\'9\'>{body}</FONT>>",
+                group=f"col_{code}",
+                width="2.8",
+                fillcolor=cell_bg,
+                color="#7f8c8d",
+                fontcolor=txt_color,
+            )
+
+# 3. Spalten- und Epochen-Kanten
+epoch_ids = [pid for pid, _, _ in epochen]
+for a, b in zip(["col_epoche"] + epoch_ids[:-1], epoch_ids):
+    dot.edge(a, b, style="solid" if SHOW_EDGES else "invis", color="#566573", penwidth="1.5")
+
+for code, _, hdr_bg, _, _, _ in laender:
+    col_ids = [f"hdr_{code}"] + [f"{code}_{i}" for i in range(len(epochen))]
+    for a, b in zip(col_ids[:-1], col_ids[1:]):
+        dot.edge(
+            a,
+            b,
+            style="dashed" if SHOW_EDGES else "invis",
+            color=hdr_bg,
+            penwidth="0.9",
+            arrowhead="none",
+        )
+
+output_filename = "vergleich_literatur_matrix"
+dot.render(output_filename, cleanup=True)
+
+# display(SVG(filename=f"{output_filename}.svg"))
+```
+
+![](vergleich_literatur_matrix.svg){width=100%}
+
+## 18. Jahrhundert: Aufklärung, Emanzipation und Gattungsbildung
 
 * **UK & Irland:** Der Roman etabliert sich früh als bürgerliche Leitgattung ([Daniel Defoe](https://de.wikipedia.org/wiki/Daniel_Defoe), [Samuel Richardson](https://de.wikipedia.org/wiki/Samuel_Richardson), [Henry Fielding](https://de.wikipedia.org/wiki/Henry_Fielding)), ergänzt durch scharfe Satire ([Jonathan Swift](https://de.wikipedia.org/wiki/Jonathan_Swift)) und frühe *Gothic Fiction* ([Horace Walpole](https://de.wikipedia.org/wiki/Horace_Walpole)).
 * **Frankreich:** Literatur und Philosophie verschmelzen im *Siècle des Lumières* zur politischen Kritik an Absolutismus und Kirche ([Voltaire](https://de.wikipedia.org/wiki/Voltaire), [Montesquieu](https://de.wikipedia.org/wiki/Montesquieu), [Jean-Jacques Rousseau](https://de.wikipedia.org/wiki/Jean-Jacques_Rousseau), [Denis Diderot](https://de.wikipedia.org/wiki/Denis_Diderot)).
 * **Deutschland:** Die Emanzipation von der französischen Klassik erfolgt vor allem über Drama, Aufklärung und Gefühlskultur ([Gotthold Ephraim Lessing](https://de.wikipedia.org/wiki/Gotthold_Ephraim_Lessing), [Johann Wolfgang von Goethe](https://de.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe), [Friedrich Schiller](https://de.wikipedia.org/wiki/Friedrich_Schiller)).
 * **USA:** Nach der Unabhängigkeit überwiegen zunächst politische Texte; der eigenständige Roman entsteht spät und tastend an europäischen Vorbildern entlang ([William Hill Brown](https://de.wikipedia.org/wiki/William_Hill_Brown), [Charles Brockden Brown](https://de.wikipedia.org/wiki/Charles_Brockden_Brown)).
 
-## 2. 19. Jahrhundert: Mythenbildung, Gesellschaftsroman und Realismus
+## 19. Jahrhundert: Mythenbildung, Gesellschaftsroman und Realismus
 
 * **Frankreich:** Wird zum Laboratorium des modernen Gesellschafts- und Milieurealismus ([Honoré de Balzac](https://de.wikipedia.org/wiki/Honor%C3%A9_de_Balzac), [Gustave Flaubert](https://de.wikipedia.org/wiki/Gustave_Flaubert), [Émile Zola](https://de.wikipedia.org/wiki/%C3%89mile_Zola)) sowie der symbolistischen Lyrik ([Charles Baudelaire](https://de.wikipedia.org/wiki/Charles_Baudelaire)).
 * **UK & Irland:** Verbindet den großen viktorianischen Entwicklungs- und Sozialroman ([Charles Dickens](https://de.wikipedia.org/wiki/Charles_Dickens), [George Eliot](https://de.wikipedia.org/wiki/George_Eliot)) mit Ästhetizismus ([Oscar Wilde](https://de.wikipedia.org/wiki/Oscar_Wilde)) und den Spannungen der irischen Frage.
 * **Deutschland:** Oszilliert zwischen Klassik, Romantik, Vormärz und bürgerlichem Realismus ([Theodor Fontane](https://de.wikipedia.org/wiki/Theodor_Fontane)), bleibt aber stärker als Frankreich im Bildungs- und Innerlichkeitsdiskurs verankert.
 * **USA:** Sucht nach dem Bruch mit Europa eigene Gründungsmythen – zwischen Natur-Transzendentalismus, *Dark Romanticism* ([Edgar Allan Poe](https://de.wikipedia.org/wiki/Edgar_Allan_Poe), [Herman Melville](https://de.wikipedia.org/wiki/Herman_Melville)) und der Auseinandersetzung mit Sklaverei und Bürgerkrieg ([Mark Twain](https://de.wikipedia.org/wiki/Mark_Twain)).
 
-## 3. Erste Hälfte des 20. Jahrhunderts: Moderne, Avantgarde und Katastrophen
+## Erste Hälfte des 20. Jahrhunderts: Moderne, Avantgarde und Katastrophen
 
 * **Frankreich & UK/Irland:** Paris, London und Dublin werden zu Zentren formaler Radikalisierung – von [Marcel Proust](https://de.wikipedia.org/wiki/Marcel_Proust) und dem [Surrealismus](https://de.wikipedia.org/wiki/Surrealismus) bis zu [James Joyce](https://de.wikipedia.org/wiki/James_Joyce) und [Virginia Woolf](https://de.wikipedia.org/wiki/Virginia_Woolf).
 * **USA:** Die Zwischenkriegszeit verdichtet Stil- und Erzählrevolutionen (*Stream of Consciousness*, „Eisberg-Theorie“) mit der Vermessung des *American Dream* und der *Harlem Renaissance* ([F. Scott Fitzgerald](https://de.wikipedia.org/wiki/F._Scott_Fitzgerald), [Ernest Hemingway](https://de.wikipedia.org/wiki/Ernest_Hemingway), [William Faulkner](https://de.wikipedia.org/wiki/William_Faulkner)).
 * **Deutschland:** Erlebt eine extrem dichte Moderne in der [Weimarer Republik](https://de.wikipedia.org/wiki/Weimarer_Republik), bevor [Nationalsozialismus](https://de.wikipedia.org/wiki/Nationalsozialismus), Bücherverbrennungen und [Exil](https://de.wikipedia.org/wiki/Exilliteratur) den Zusammenhang abrupt zerreißen.
 
-## 4. Nachkriegszeit bis 1980er: Systemkritik, Dekolonisierung und Teilung
+## Nachkriegszeit bis 1980er: Systemkritik, Dekolonisierung und Teilung
 
 * **Deutschland:** Die Zäsur von 1945 führt zu Trümmerliteratur, Schuldaufarbeitung und ab 1949 zu zwei getrennten Literaturen in BRD und DDR.
 * **Frankreich:** Macht den Intellektuellen zum öffentlichen Leitbild – geprägt von [Existenzialismus](https://de.wikipedia.org/wiki/Existenzialismus), absurdem Theater und dem *Nouveau Roman*.
 * **UK & Irland:** Verarbeitet den Verlust des Empire, die *Troubles* in Nordirland und den Aufstieg postkolonialer Stimmen im Kanon ([Salman Rushdie](https://de.wikipedia.org/wiki/Salman_Rushdie), [Kazuo Ishiguro](https://de.wikipedia.org/wiki/Kazuo_Ishiguro), [Seamus Heaney](https://de.wikipedia.org/wiki/Seamus_Heaney)).
 * **USA:** Kombiniert Konformitäts- und Kriegssatire mit [Postmoderne](https://de.wikipedia.org/wiki/Postmoderne) sowie der Sichtbarmachung afroamerikanischer und jüdisch-amerikanischer Perspektiven ([Toni Morrison](https://de.wikipedia.org/wiki/Toni_Morrison), [Philip Roth](https://de.wikipedia.org/wiki/Philip_Roth)).
 
-## 5. 1990er bis heute: Pluralismus, Autofiktion und globale Verflechtung
+## 1990er bis heute: Pluralismus, Autofiktion und globale Verflechtung
 
 In allen vier Räumen dominiert heute eine multiperspektivische Gegenwartsliteratur, die nationale Kanones aufbricht:
 
@@ -42,106 +313,3 @@ In allen vier Räumen dominiert heute eine multiperspektivische Gegenwartslitera
 | **19.-Jh.-Schwerpunkt** | Romantik, Sklaverei, Realismus | Realismus, Naturalismus, Symbolismus | Viktorianismus, Ästhetizismus | Klassik, Romantik, Vormärz, Realismus |
 | **20.-Jh.-Zäsur** | Krise des *American Dream* | Kriege, Dekolonisierung, Theorie | Empire-Verlust, *Troubles* | NS-Bruch, Exil, Teilung (BRD/DDR) |
 | **Gegenwartstrend** | Pluralismus, Polarisierung, Cli-Fi | *Autofiktion*, Frankophonie | Regionalboom, Post-Brexit | Wendeliteratur, Postmigrantik |
-
-## Visualisierung: Vergleichsmatrix
-
-```{python}
-#| echo: false
-#| eval: true
-import graphviz
-
-SHOW_EDGES = True
-
-dot = graphviz.Digraph(comment="Vergleich Belletristik", format="svg")
-dot.attr(rankdir="TB", newrank="true", splines="polyline", nodesep="0.25", ranksep="0.4", fontname="Helvetica", bgcolor="transparent")
-dot.attr("node", shape="box", style="rounded,filled", fontname="Helvetica", fontsize="10", margin="0.16,0.10")
-dot.attr("edge", color="#7f8c8d", penwidth="1.2", arrowsize="0.7")
-
-epochen = [
-    ("p1", "18. Jh.", "Aufklärung &amp; Gattungsbildung"),
-    ("p2", "19. Jh.", "Mythen, Realismus &amp; Sozialkritik"),
-    ("p3", "Frühes 20. Jh.", "Moderne, Avantgarde &amp; Brüche"),
-    ("p4", "Nachkriegszeit–1980er", "Systemkritik &amp; Dekolonisierung"),
-    ("p5", "1990er–heute", "Pluralismus &amp; Autofiktion"),
-]
-
-laender = [
-    ("us", "USA", "#2980b9", "#d4e6f1", "#1a252f", [
-        "Politische Texte, frühe Romane
-(W. H. Brown, C. B. Brown)",
-        "Transzendentalismus, Dark Romanticism,
-Sklaverei &amp; Bürgerkrieg (Poe, Twain)",
-        "Lost Generation, Harlem Renaissance,
-American Dream (Fitzgerald, Hemingway)",
-        "Konformitätskritik, Postmoderne,
-Minderheitenstimmen (Morrison, Roth)",
-        "Pluralismus, Polarisierung,
-Maximalismus &amp; Cli-Fi",
-    ]),
-    ("fr", "Frankreich", "#a93226", "#f2d7d5", "#2c1e1c", [
-        "Siècle des Lumières, Philosophie &amp;
-Gesellschaftskritik (Voltaire, Rousseau)",
-        "Gesellschafts- &amp; Milieurealismus,
-Symbolismus (Balzac, Flaubert, Zola)",
-        "Zentrum der Avantgarde, Proust,
-Surrealismus (Breton)",
-        "Intellektuelle, Existenzialismus,
-Absurdes Theater, Nouveau Roman",
-        "Klassen- &amp; Gesellschaftsdiagnosen,
-Autofiktion, Frankophonie (Ernaux)",
-    ]),
-    ("uk", "UK &amp; Irland", "#1e8449", "#d4efdf", "#143020", [
-        "Bürgerlicher Roman, Satire,
-frühe Gothic Fiction (Defoe, Swift)",
-        "Viktorianismus, Ästhetizismus,
-Irische Frage (Dickens, Wilde)",
-        "Moderne &amp; Irische Renaissance
-(Joyce, Woolf, Yeats)",
-        "Empire-Verlust, Troubles,
-Postkolonialismus (Rushdie, Heaney)",
-        "Regionalboom (Schottland, Irland),
-Diversität, Post-Brexit",
-    ]),
-    ("de", "Deutschland", "#9a7d0a", "#fcf3cf", "#2c2205", [
-        "Emanzipation über Drama, Aufklärung
-&amp; Sturm und Drang (Lessing, Schiller)",
-        "Klassik, Romantik, Vormärz,
-bürgerlicher Realismus (Fontane)",
-        "Weimarer Moderne, dann NS-Bruch,
-Bücherverbrennungen &amp; Exil",
-        "Trümmerliteratur, Gruppe 47,
-geteilte Literatur (BRD &amp; DDR)",
-        "Wendeliteratur, Autofiktion,
-postmigrantische Gegenwart",
-    ]),
-]
-
-with dot.subgraph(name="cluster_header") as c:
-    c.attr(rank="same", style="invis")
-    c.node("col_epoche", "<<B>Epoche / Achse</B>>", group="col_epoche", width="2.3", fixedsize="false", fillcolor="#eaecee", color="#566573", fontcolor="#1c2833")
-    for code, name, hdr_bg, _, _, _ in laender:
-        c.node(f"hdr_{code}", f"<<B>{name}</B>>", group=f"col_{code}", width="2.8", fixedsize="false", fillcolor=hdr_bg, color=hdr_bg, fontcolor="#ffffff")
-
-for idx, (pid, pzeit, pthema) in enumerate(epochen):
-    with dot.subgraph(name=f"cluster_row_{idx}") as r:
-        r.attr(rank="same", style="invis")
-        r.node(pid, f"<<B>{pzeit}</B><BR/><FONT POINT-SIZE='9'>{pthema}</FONT>>", group="col_epoche", width="2.3", fillcolor="#f8f9f9", color="#566573", fontcolor="#1c2833")
-        for code, _, _, cell_bg, txt_color, texts in laender:
-            nid = f"{code}_{idx}"
-            body = texts[idx].replace("
-", "<BR/>")
-            r.node(nid, f"<FONT POINT-SIZE='9'>{body}</FONT>", group=f"col_{code}", width="2.8", fillcolor=cell_bg, color="#7f8c8d", fontcolor=txt_color)
-
-epoch_ids = [pid for pid, _, _ in epochen]
-for a, b in zip(["col_epoche"] + epoch_ids[:-1], epoch_ids):
-    dot.edge(a, b, style="solid" if SHOW_EDGES else "invis", color="#566573", penwidth="1.5")
-
-for code, _, hdr_bg, _, _, _ in laender:
-    col_ids = [f"hdr_{code}"] + [f"{code}_{i}" for i in range(len(epochen))]
-    for a, b in zip(col_ids[:-1], col_ids[1:]):
-        dot.edge(a, b, style="dashed" if SHOW_EDGES else "invis", color=hdr_bg, penwidth="0.9", arrowhead="none")
-
-dot.render("vergleich_literatur_matrix", cleanup=True)
-```
-
-![](vergleich_literatur_matrix.svg){width=100%}

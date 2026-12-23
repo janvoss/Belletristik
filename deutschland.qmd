@@ -209,37 +209,37 @@ dot.attr(
 epochen = [
     (
         "d1",
-        "1. 18. Jh.: Aufklärung, Empfindsamkeit &amp; Sturm und Drang",
+        "18. Jh.: Aufklärung, Empfindsamkeit &amp; Sturm und Drang",
         "Vernunft, Toleranz, Gefühlskultur, Originalgenie\nLessing · Wieland · Goethe (Werther) · Schiller · La Roche",
         "#fef9e7"
     ),
     (
         "d2",
-        "2. um 1800–1830: Weimarer Klassik &amp; Romantik",
+        "um 1800–1830: Weimarer Klassik &amp; Romantik",
         "Humanitätsideal, Harmonie, Traum, Nacht &amp; Mittelalter\nGoethe · Schiller · Hölderlin · Kleist · Novalis · E. T. A. Hoffmann · Eichendorff · Grimm",
         "#fcf3cf"
     ),
     (
         "d3",
-        "3. 19. Jh.: Biedermeier, Vormärz, Realismus &amp; Naturalismus",
+        "19. Jh.: Biedermeier, Vormärz, Realismus &amp; Naturalismus",
         "Restauration, Freiheitskampf, Alltag &amp; Milieustudien\nBüchner · Heine · Droste-Hülshoff · Storm · Keller · Fontane · Hauptmann",
         "#f9e79f"
     ),
     (
         "d4",
-        "4. 1900–1945: Klassische Moderne, Weimar &amp; Exil",
+        "1900–1945: Klassische Moderne, Weimar &amp; Exil",
         "Sprachkrise, Expressionismus, Neue Sachlichkeit, Vertreibung\nT. Mann · Kafka · Döblin · Hesse · Musil · Brecht · Remarque · Seghers · Keun",
         "#f7dc6f"
     ),
     (
         "d5",
-        "5. 1945–1989: Trümmerliteratur, Gruppe 47, BRD &amp; DDR",
+        "1945–1989: Trümmerliteratur, Gruppe 47, BRD &amp; DDR",
         "Neuanfang, Schuldaufarbeitung, Postmoderne, geteilte Literatur\nBorchert · Böll · Grass · Bachmann · Celan · Frisch · Dürrenmatt · Wolf · Johnson",
         "#d4ac0d"
     ),
     (
         "d6",
-        "6. 1990er bis heute: Wenderoman, Pop &amp; Gegenwart",
+        "1990er bis heute: Wenderoman, Pop &amp; Gegenwart",
         "Wiedervereinigung, Autofiktion, postmigrantische Stimmen\nSchlink · Sebald · Kracht · H. Müller · Kehlmann · Zeh · Erpenbeck · Stanišić · Aydemir",
         "#9a7d0a"
     ),
@@ -266,7 +266,7 @@ dot.render(output_filename, cleanup=True)
 
 ![](de_literatur_epochen.svg){width=90%}
 
-## 1. 18. Jahrhundert: Aufklärung, Empfindsamkeit und Sturm und Drang
+## 18. Jahrhundert: Aufklärung, Empfindsamkeit und Sturm und Drang
 
 Im 18. Jahrhundert emanzipierte sich die deutschsprachige Literatur vom Vorbild der französischen Klassik und entwickelte sich zu einer eigenständigen bürgerlichen Literatur. Vernunft, religiöse Toleranz und Gefühlskultur lösten die höfische Repräsentation ab.
 
@@ -278,7 +278,7 @@ Im 18. Jahrhundert emanzipierte sich die deutschsprachige Literatur vom Vorbild 
   * **[Friedrich Schiller](https://de.wikipedia.org/wiki/Friedrich_Schiller):** [*Die Räuber*](https://de.wikipedia.org/wiki/Die_R%C3%A4uber) (1781), [*Kabale und Liebe*](https://de.wikipedia.org/wiki/Kabale_und_Liebe) (1784)
   * **[Sophie von La Roche](https://de.wikipedia.org/wiki/Sophie_von_La_Roche):** [*Geschichte des Fräuleins von Sternheim*](https://de.wikipedia.org/wiki/Geschichte_des_Fr%C3%A4uleins_von_Sternheim) (1771)
 
-## 2. Um 1800 bis ca. 1830: Weimarer Klassik und Romantik
+## Um 1800 bis ca. 1830: Weimarer Klassik und Romantik
 
 Als Reaktion auf die [Französische Revolution](https://de.wikipedia.org/wiki/Franz%C3%B6sische_Revolution) und die gesellschaftlichen Umbrüche entstanden parallel zwei prägende Strömungen: das harmonische Humanitätsideal der Klassik und die entgrenzte Phantasie der Romantik.
 
@@ -292,7 +292,7 @@ Als Reaktion auf die [Französische Revolution](https://de.wikipedia.org/wiki/Fr
   * **[Joseph von Eichendorff](https://de.wikipedia.org/wiki/Joseph_von_Eichendorff):** [*Aus dem Leben eines Taugenichts*](https://de.wikipedia.org/wiki/Aus_dem_Leben_eines_Taugenichts) (1826)
   * **[Brüder Grimm](https://de.wikipedia.org/wiki/Br%C3%BCder_Grimm):** [*Kinder- und Hausmärchen*](https://de.wikipedia.org/wiki/Grimms_M%C3%A4rchen) (ab 1812)
 
-## 3. 19. Jahrhundert: Biedermeier, Vormärz, Realismus und Naturalismus
+## 19. Jahrhundert: Biedermeier, Vormärz, Realismus und Naturalismus
 
 Zwischen politischer Restauration nach dem [Wiener Kongress](https://de.wikipedia.org/wiki/Wiener_Kongress), der [Revolution von 1848/49](https://de.wikipedia.org/wiki/Deutsche_Revolution_1848/1849) und der späten Industrialisierung schwankte die Literatur zwischen politischer Anklage, privatem Rückzug und präziser Alltagsbeobachtung.
 
@@ -306,7 +306,7 @@ Zwischen politischer Restauration nach dem [Wiener Kongress](https://de.wikipedi
   * **[Theodor Fontane](https://de.wikipedia.org/wiki/Theodor_Fontane):** [*Effi Briest*](https://de.wikipedia.org/wiki/Effi_Briest) (1894/95 – Höhepunkt des Gesellschaftsromans)
   * **[Gerhart Hauptmann](https://de.wikipedia.org/wiki/Gerhart_Hauptmann):** [*Die Weber*](https://de.wikipedia.org/wiki/Die_Weber) (1892; [Literaturnobelpreis](https://de.wikipedia.org/wiki/Nobelpreis_f%C3%BCr_Literatur) 1912)
 
-## 4. 1900–1945: Klassische Moderne, Weimarer Republik und Exil
+## 1900–1945: Klassische Moderne, Weimarer Republik und Exil
 
 Um die Jahrhundertwende und in der [Weimarer Republik](https://de.wikipedia.org/wiki/Weimarer_Republik) erlebte die deutschsprachige Literatur eine enorme stilistische Vielfalt, die 1933 durch die Machtübernahme der Nationalsozialisten, Bücherverbrennungen und massenhafte Vertreibung jäh zerschlagen wurde.
 
@@ -321,7 +321,7 @@ Um die Jahrhundertwende und in der [Weimarer Republik](https://de.wikipedia.org/
   * **[Erich Maria Remarque](https://de.wikipedia.org/wiki/Erich_Maria_Remarque):** [*Im Westen nichts Neues*](https://de.wikipedia.org/wiki/Im_Westen_nichts_Neues) (1929)
   * **[Anna Seghers](https://de.wikipedia.org/wiki/Anna_Seghers):** [*Das siebte Kreuz*](https://de.wikipedia.org/wiki/Das_siebte_Kreuz) (1942) & **[Irmgard Keun](https://de.wikipedia.org/wiki/Irmgard_Keun):** [*Das kunstseidene Mädchen*](https://de.wikipedia.org/wiki/Das_kunstseidene_M%C3%A4dchen) (1932)
 
-## 5. 1945–1989: Trümmerliteratur, Gruppe 47, BRD und DDR
+## 1945–1989: Trümmerliteratur, Gruppe 47, BRD und DDR
 
 Nach dem [Zweiten Weltkrieg](https://de.wikipedia.org/wiki/Zweiter_Weltkrieg) und dem Holocaust stand die Literatur vor der Aufgabe eines sprachlichen Neuanfangs. Bis 1989 entwickelte sie sich in zwei getrennten deutschen Staaten mit sehr unterschiedlichen Bedingungen weiter.
 
@@ -336,7 +336,7 @@ Nach dem [Zweiten Weltkrieg](https://de.wikipedia.org/wiki/Zweiter_Weltkrieg) un
   * **[Uwe Johnson](https://de.wikipedia.org/wiki/Uwe_Johnson):** [*Jahrestage*](https://de.wikipedia.org/wiki/Jahrestage_(Roman)) (1970–1983)
   * **[Patrick Süskind](https://de.wikipedia.org/wiki/Patrick_S%C3%BCskind):** [*Das Parfum*](https://de.wikipedia.org/wiki/Das_Parfum) (1985)
 
-## 6. 1990er bis heute: Wenderoman, Pop-Literatur und Postmigrantische Gegenwart
+## 1990er bis heute: Wenderoman, Pop-Literatur und Postmigrantische Gegenwart
 
 Seit der [Wiedervereinigung](https://de.wikipedia.org/wiki/Deutsche_Wiedervereinigung) hat sich die deutschsprachige Literatur stark pluralisiert: Neben die Aufarbeitung von DDR- und NS-Vergangenheit traten Popliteratur, eine neue Erzählfreude sowie zunehmend postmigrantische und globale Perspektiven.
 

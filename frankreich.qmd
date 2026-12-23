@@ -1,8 +1,270 @@
 # Frankreich
 
+```{python}
+#| echo: false
+#| output: false
+
+from collections import Counter
+import re
+# from IPython.display import SVG, display
+from wordcloud import WordCloud
+
+md_text = """
+# Frankreich
+
 Die Entwicklung der französischen Literatur vom 18. Jahrhundert bis heute ist eng mit den politischen Umbrüchen, der Rolle der Intellektuellen und einer starken Tradition der Form- und Sprachreflexion verknüpft. Sie lässt sich grob in folgende Epochen und Strömungen unterteilen:
 
 ## 1. 18. Jahrhundert: Aufklärung (*Siècle des Lumières*)
+
+Das 18. Jahrhundert ist in Frankreich geprägt von einer engen Verbindung zwischen Literatur und Philosophie. Nach dem Tod von Ludwig XIV. führte zunehmende Liberalisierung zur Kritik an Absolutismus, Kirche und Ständeordnung – ein geistiges Klima, das den Weg zur Französischen Revolution (1789) bereitete.
+
+* **Merkmale:** Vernunft, Fortschrittsdenken, Religions- und Gesellschaftskritik; beliebte Gattungen sind der Briefroman, der philosophische Roman, das aufklärerische Drama und das Großprojekt der *Encyclopédie*.
+* **Wichtige Autoren & Werke:**
+  * **Montesquieu:** *Perserbriefe* (*Lettres persanes*, 1721 – satirische Gesellschaftskritik)
+  * **Voltaire:** *Candide oder der Optimismus* (1759)
+  * **Jean-Jacques Rousseau:** *Julie oder Die neue Heloise* (1761), *Die Bekenntnisse* (postum 1782/89)
+  * **Denis Diderot:** *Jacques der Fatalist und sein Herr* (postum 1796)
+  * **Pierre-Ambroise-François Choderlos de Laclos:** *Gefährliche Liebschaften* (*Les Liaisons dangereuses*, 1782)
+  * **Pierre Carlet de Marivaux** & **Pierre Augustin Caron de Beaumarchais:** Erneuerung der Komödie (*Das Spiel von Liebe und Zufall*, *Der tolle Tag oder Figaros Hochzeit*)
+  * **Marquis de Sade:** Radikale libertine Romane an den Grenzen der Aufklärung
+
+## 2. Erste Hälfte des 19. Jahrhunderts: Romantik (*Le Romantisme*)
+
+Als Gegenbewegung zur rationalen Aufklärung und den strengen Regeln der französischen Klassik stellte die Romantik ab ca. 1800/1820 das Individuum, das Gefühl und die Naturerfahrung in den Mittelpunkt.
+
+* **Merkmale:** Subjektivität, Leidenschaft, Melancholie (*mal du siècle*), Hinwendung zum Mittelalter und zur Fantasie, Bruch mit den drei Einheiten des klassischen Theaters.
+* **Wichtige Autoren & Werke:**
+  * **François-René de Chateaubriand** & **Madame de Staël:** Wegbereiter der französischen Romantik
+  * **Victor Hugo:** *Der Glöckner von Notre-Dame* (1831), *Die Elenden* (*Les Misérables*, 1862)
+  * **Alexandre Dumas der Ältere:** Historische Abenteuerromane (*Die drei Musketiere*, *Der Graf von Monte Christo*)
+  * **George Sand:** Gesellschaftskritische und romantische Romane
+  * **Alphonse de Lamartine:** Wegweisende romantische Lyrik
+
+## 3. Mitte bis Ende des 19. Jahrhunderts: Realismus, Naturalismus und Symbolismus
+
+Im Zuge der Industriellen Revolution und des Aufstiegs des Bürgertums wandelte sich der Roman zum zentralen Medium der Gesellschaftsanalyse. Parallel dazu begründete der Symbolismus die moderne Lyrik.
+
+* **Merkmale:** Der Roman als „Spiegel“ der Gesellschaft (Realismus); wissenschaftlich-exakte Beobachtung sozialer Milieus, Vererbung und Elend (Naturalismus); Traum, Dekadenz, Musikalität und das Unbewusste in der Lyrik (Symbolismus).
+* **Wichtige Autoren & Werke:**
+  * **Stendhal:** *Rot und Schwarz* (1830)
+  * **Honoré de Balzac:** *Die menschliche Komödie* (darunter *Vater Goriot*, 1835)
+  * **Gustave Flaubert:** *Madame Bovary* (1856 – Meilenstein des Realismus)
+  * **Émile Zola:** *Rougon-Macquart*-Zyklus (u. a. *Germinal*, 1885 – Hauptwerk des Naturalismus)
+  * **Guy de Maupassant:** Meister der realistischen Novelle und *Bel-Ami* (1885)
+  * **Charles Baudelaire:** *Die Blumen des Bösen* (*Les Fleurs du mal*, 1857)
+  * **Arthur Rimbaud**, **Paul Verlaine** & **Stéphane Mallarmé:** Hauptvertreter des Symbolismus
+
+## 4. Erste Hälfte des 20. Jahrhunderts: Moderne und Surrealismus
+
+Die Krisen des frühen 20. Jahrhunderts und der Erste Weltkrieg führten zur radikalen Erneuerung von Zeit-, Bewusstseins- und Sprachdarstellung. Paris wurde zum internationalen Zentrum der Avantgarde.
+
+* **Merkmale:** Auflösung linearer Erzählstrukturen, Erforschung von Erinnerung und Zeit, Surrealismus (Traum, automatisches Schreiben, Unbewusstes), Gesellschaftssatire und psychologischer Roman.
+* **Wichtige Autoren & Werke:**
+  * **Marcel Proust:** *Auf der Suche nach der verlorenen Zeit* (1913–1927)
+  * **André Gide:** *Die Falschmünzer* (1925)
+  * **André Breton:** *Manifest des Surrealismus* (1924), *Nadja* (1928)
+  * **Louis-Ferdinand Céline:** *Reise ans Ende der Nacht* (1932)
+  * **André Malraux:** *So lebt der Mensch* (*La Condition humaine*, 1933)
+
+## 5. Nachkriegszeit bis 1980er: Existenzialismus, Absurdes Theater und *Nouveau Roman*
+
+Unter dem Eindruck des Zweiten Weltkriegs, der deutschen Besatzung und des Algerienkriegs wurde Frankreich von philosophisch aufgeladenen Strömungen und radikalen Formexperimenten geprägt.
+
+* **Merkmale:** Freiheit, Verantwortung und das Absurde (Existenzialismus); Abkehr von konventioneller Handlung und Figurenpsychologie (*Nouveau Roman*); sprachliche Spielerei (*Oulipo*) und das Absurde Theater.
+* **Wichtige Autoren & Werke:**
+  * **Jean-Paul Sartre:** *Der Ekel* (1938), *Geschlossene Gesellschaft* (1944)
+  * **Albert Camus:** *Der Fremde* (1942), *Die Pest* (1947; Literaturnobelpreis 1957)
+  * **Simone de Beauvoir:** *Das andere Geschlecht* (1949), *Die Mandarine von Paris* (1954)
+  * **Samuel Beckett** (schrieb auf Französisch & Englisch): *Warten auf Godot* (1952) & **Eugène Ionesco:** *Die Nashörner* (1959)
+  * **Alain Robbe-Grillet**, **Nathalie Sarraute** & **Marguerite Duras:** Zentrale Stimmen des *Nouveau Roman* (z. B. Duras: *Der Liebhaber*, 1984)
+  * **Raymond Queneau:** *Stilübungen* (1947), *Zazie in der Metro* (1959)
+  * **Françoise Sagan:** *Bonjour tristesse* (1954)
+
+## 6. 1990er bis heute: Autofiktion, Gesellschaftskritik und Frankophonie
+
+Die zeitgenössische französische Literatur verbindet oft schonungslose Gesellschaftsdiagnosen mit stark autobiografisch geprägter *Autofiktion* und öffnet sich zunehmend globalen, frankophonen Perspektiven.
+
+* **Merkmale:** Gesellschaftlicher Verfall, soziale Ungleichheit und Klassenfragen, *Autofiktion* (Verwischung von Ich-Erzähler und Autor), präzise Erinnerungsarbeit sowie eine starke Präsenz von Autorinnen und Autoren mit nordafrikanischen, asiatischen oder anderen internationalen Wurzeln.
+* **Wichtige Autoren & Werke:**
+  * **Annie Ernaux:** *Die Jahre* (2008; Literaturnobelpreis 2022)
+  * **Michel Houellebecq:** *Elementarteilchen* (1998), *Unterwerfung* (2015)
+  * **Emmanuel Carrère:** *Der Widersacher* (2000), *Limonow* (2011)
+  * **Leïla Slimani:** *Dann schlaf auch du* (2016 – ausgezeichnet mit dem *Prix Goncourt*)
+  * **Édouard Louis:** *Das Ende von Eddy* (2014)
+  * **Amélie Nothomb:** Groteske und pointierte Kurzromane (*Mit Staunen und Zittern*, 1999)
+  * **Yasmina Reza:** Gesellschaftsdramen (*Kunst*, *Der Gott des Gemetzels*) und Romane
+
+## Zusammenfassende Entwicklungslinie
+
+Seit dem **18. Jahrhundert** prägt Frankreich die europäische Literaturgeschichte durch das Wechselspiel aus intellektueller Schärfe und ästhetischer Rebellion: Auf die Vernunft der **Aufklärung** folgten das Pathos der **Romantik**, die präzise Gesellschaftsbeobachtung von **Realismus und Naturalismus** sowie die radikalen Formbrüche der **Moderne**, des **Existenzialismus** und des ***Nouveau Roman***. **Heute** dominieren neben der scharfen Gesellschaftsanalyse vor allem die *Autofiktion* und eine vielfältige, weltweit vernetzte frankophone Literatur.
+"""
+
+
+def clean_markdown(text: str) -> str:
+    # Markdown-Links [Text](URL) -> Text
+    text = re.sub(r"\[([^\]]+)\]\([^\)]+\)", r"\1", text)
+    # Rohe URLs entfernen
+    text = re.sub(r"https?://\S+", " ", text)
+    # Markdown-Formatierung (*, #, -, :, etc.) entfernen
+    text = re.sub(r"[#*_`>~]+", " ", text)
+    # Jahreszahlen / reine Zahlen entfernen
+    text = re.sub(r"\b\d+[–/-]?\d*\b", " ", text)
+    return text
+
+
+stopwords_de = {
+    "der", "die", "das", "den", "dem", "des", "ein", "eine", "einer", "eines",
+    "einem", "einen", "und", "oder", "aber", "auch", "als", "am", "an", "auf",
+    "aus", "bei", "bis", "durch", "für", "gegen", "im", "in", "ist", "mit",
+    "nach", "nicht", "noch", "nur", "ob", "ohne", "sehr", "sich", "sie", "so",
+    "über", "um", "vom", "von", "vor", "war", "was", "wenn", "wer", "wie",
+    "wir", "wird", "zu", "zum", "zur", "zwischen", "eher", "ca",
+    "jahrhundert", "jahre", "merkmale", "wichtige", "autoren", "werke", "literatur",
+    "französisch", "französischen", "französische", "frankreich",
+    "heute", "epochen", "strömungen", "z.b", "u.a", "bzw", "sowie", "etwa",
+    "wurde", "wurden", "stark", "neue", "neuer", "neues", "große", "großen",
+    "zeit", "geschichte", "postum", "fragment", "roman", "romane",
+}
+
+cleaned_text = clean_markdown(md_text)
+
+# Tokenisierung (inkl. Akzenten, Umlauten & Bindestrichen)
+tokens = [
+    w.lower()
+    for w in re.findall(r"[A-Za-zÀ-ÿ]{3,}(?:-[A-Za-zÀ-ÿ]+)*", cleaned_text)
+    if w.lower() not in stopwords_de
+]
+
+freq = Counter(tokens)
+
+wc = WordCloud(
+    width=1400,
+    height=800,
+    background_color=None,  # transparent für Quarto
+    mode="RGBA",
+    colormap="Reds",        # passt zur Rotpalette von Frankreich
+    max_words=120,
+    collocations=False,
+    prefer_horizontal=0.8,
+).generate_from_frequencies(freq)
+
+# Als SVG speichern
+svg_path = "fr_literatur_wordcloud.svg"
+svg_content = wc.to_svg(embed_font=True)
+with open(svg_path, "w", encoding="utf-8") as f:
+    f.write(svg_content)
+
+# Anzeige über IPython.display
+# display(SVG(filename=svg_path))
+```
+
+![](fr_literatur_wordcloud.svg)
+
+Die Entwicklung der französischen Literatur vom 18. Jahrhundert bis heute ist eng mit den politischen Umbrüchen, der Rolle der Intellektuellen und einer starken Tradition der Form- und Sprachreflexion verknüpft. Sie lässt sich grob in folgende Epochen und Strömungen unterteilen.
+
+```{python}
+#| echo: false
+#| eval: true
+#| output: false
+
+import graphviz
+# from IPython.display import SVG, display
+
+# Digraph erstellen (Top-to-Bottom Layout)
+dot = graphviz.Digraph(
+    comment="Übersicht Belletristik Frankreich",
+    format="svg"
+)
+
+# Globale Attribute für ein sauberes, modernes Design (ideal für Quarto)
+dot.attr(
+    rankdir="TB",
+    splines="ortho",
+    nodesep="0.4",
+    ranksep="0.6",
+    fontname="Helvetica",
+    bgcolor="transparent"
+)
+
+dot.attr(
+    "node",
+    shape="box",
+    style="rounded,filled",
+    fontname="Helvetica",
+    fontsize="11",
+    color="#3e2723",
+    margin="0.2,0.12"
+)
+
+dot.attr(
+    "edge",
+    color="#7f8c8d",
+    penwidth="1.5",
+    arrowsize="0.8"
+)
+
+# Knoten definieren (HTML-ähnliche Labels; '&' muss als '&amp;' maskiert werden!)
+epochen = [
+    (
+        "f1",
+        "18. Jh.: Aufklärung (Siècle des Lumières)",
+        "Vernunft, Fortschritt, Kritik an Absolutismus &amp; Kirche\nMontesquieu · Voltaire · Rousseau · Diderot · Laclos · Beaumarchais",
+        "#f9ebea"
+    ),
+    (
+        "f2",
+        "Erste Hälfte 19. Jh.: Romantik (Le Romantisme)",
+        "Gefühl, Individualismus, Melancholie, Mittelalter\nChateaubriand · Staël · Hugo · Dumas · Sand · Lamartine",
+        "#f2d7d5"
+    ),
+    (
+        "f3",
+        "Mitte–Ende 19. Jh.: Realismus, Naturalismus &amp; Symbolismus",
+        "Gesellschaftsanalyse, Milieustudien, Traum &amp; Musikalität\nStendhal · Balzac · Flaubert · Zola · Maupassant · Baudelaire · Rimbaud",
+        "#e6b0aa"
+    ),
+    (
+        "f4",
+        "Erste Hälfte 20. Jh.: Moderne &amp; Surrealismus",
+        "Erinnerung, Zeit, Unbewusstes, Avantgarde\nProust · Gide · Breton · Céline · Malraux",
+        "#d98880"
+    ),
+    (
+        "f5",
+        "Nachkriegszeit–1980er: Existenzialismus &amp; Nouveau Roman",
+        "Freiheit, das Absurde, Formexperimente, Oulipo\nSartre · Camus · Beauvoir · Beckett · Ionesco · Duras · Queneau",
+        "#cd6155"
+    ),
+    (
+        "f6",
+        "1990er bis heute: Autofiktion &amp; Frankophonie",
+        "Gesellschaftsdiagnosen, Klassenfragen, globale Stimmen\nErnaux · Houellebecq · Carrère · Slimani · Louis · Nothomb · Reza",
+        "#a93226"
+    ),
+]
+
+# Knoten hinzufügen
+for node_id, titel, details, farbe in epochen:
+    # Weißer Text für dunklere Rottöne
+    text_color = "#ffffff" if node_id in ("f5", "f6") else "#2c1e1c"
+    label = f"<<B>{titel}</B><BR/><FONT POINT-SIZE='9.5'>{details.replace(chr(10), '<BR/>')}</FONT>>"
+    dot.node(node_id, label=label, fillcolor=farbe, fontcolor=text_color)
+
+# Verbindungen (Zeitstrahl) herstellen
+for i in range(len(epochen) - 1):
+    dot.edge(epochen[i][0], epochen[i + 1][0])
+
+# Als SVG speichern (cleanup=True löscht die temporäre DOT-Quelldatei)
+output_filename = "fr_literatur_epochen"
+dot.render(output_filename, cleanup=True)
+
+# Anzeige mit IPython.display
+# display(SVG(filename=f"{output_filename}.svg"))
+```
+
+![](fr_literatur_epochen.svg){width=90%}
+
+## 18. Jahrhundert: Aufklärung (*Siècle des Lumières*)
 
 Das 18. Jahrhundert ist in Frankreich geprägt von einer engen Verbindung zwischen Literatur und Philosophie. Nach dem Tod von [Ludwig XIV.](https://de.wikipedia.org/wiki/Ludwig_XIV.) führte zunehmende Liberalisierung zur Kritik an Absolutismus, Kirche und Ständeordnung – ein geistiges Klima, das den Weg zur [Französischen Revolution](https://de.wikipedia.org/wiki/Franz%C3%B6sische_Revolution) (1789) bereitete.
 
@@ -16,7 +278,7 @@ Das 18. Jahrhundert ist in Frankreich geprägt von einer engen Verbindung zwisch
   * **[Pierre Carlet de Marivaux](https://de.wikipedia.org/wiki/Pierre_Carlet_de_Marivaux)** & **[Pierre Augustin Caron de Beaumarchais](https://de.wikipedia.org/wiki/Pierre_Augustin_Caron_de_Beaumarchais):** Erneuerung der Komödie (*Das Spiel von Liebe und Zufall*, *Der tolle Tag oder Figaros Hochzeit*)
   * **[Marquis de Sade](https://de.wikipedia.org/wiki/Marquis_de_Sade):** Radikale libertine Romane an den Grenzen der Aufklärung
 
-## 2. Erste Hälfte des 19. Jahrhunderts: Romantik (*Le Romantisme*)
+## Erste Hälfte des 19. Jahrhunderts: Romantik (*Le Romantisme*)
 
 Als Gegenbewegung zur rationalen Aufklärung und den strengen Regeln der französischen Klassik stellte die [Romantik](https://de.wikipedia.org/wiki/Romantik) ab ca. 1800/1820 das Individuum, das Gefühl und die Naturerfahrung in den Mittelpunkt.
 
@@ -28,7 +290,7 @@ Als Gegenbewegung zur rationalen Aufklärung und den strengen Regeln der franzö
   * **[George Sand](https://de.wikipedia.org/wiki/George_Sand):** Gesellschaftskritische und romantische Romane
   * **[Alphonse de Lamartine](https://de.wikipedia.org/wiki/Alphonse_de_Lamartine):** Wegweisende romantische Lyrik
 
-## 3. Mitte bis Ende des 19. Jahrhunderts: Realismus, Naturalismus und Symbolismus
+## Mitte bis Ende des 19. Jahrhunderts: Realismus, Naturalismus und Symbolismus
 
 Im Zuge der Industriellen Revolution und des Aufstiegs des Bürgertums wandelte sich der Roman zum zentralen Medium der Gesellschaftsanalyse. Parallel dazu begründete der [Symbolismus](https://de.wikipedia.org/wiki/Symbolismus_(Literatur)) die moderne Lyrik.
 
@@ -42,7 +304,7 @@ Im Zuge der Industriellen Revolution und des Aufstiegs des Bürgertums wandelte 
   * **[Charles Baudelaire](https://de.wikipedia.org/wiki/Charles_Baudelaire):** [*Die Blumen des Bösen*](https://de.wikipedia.org/wiki/Die_Blumen_des_B%C3%B6sen) (*Les Fleurs du mal*, 1857)
   * **[Arthur Rimbaud](https://de.wikipedia.org/wiki/Arthur_Rimbaud), [Paul Verlaine](https://de.wikipedia.org/wiki/Paul_Verlaine) & [Stéphane Mallarmé](https://de.wikipedia.org/wiki/St%C3%A9phane_Mallarm%C3%A9):** Hauptvertreter des Symbolismus
 
-## 4. Erste Hälfte des 20. Jahrhunderts: Moderne und Surrealismus
+## Erste Hälfte des 20. Jahrhunderts: Moderne und Surrealismus
 
 Die Krisen des frühen 20. Jahrhunderts und der [Erste Weltkrieg](https://de.wikipedia.org/wiki/Erster_Weltkrieg) führten zur radikalen Erneuerung von Zeit-, Bewusstseins- und Sprachdarstellung. Paris wurde zum internationalen Zentrum der Avantgarde.
 
@@ -54,7 +316,7 @@ Die Krisen des frühen 20. Jahrhunderts und der [Erste Weltkrieg](https://de.wik
   * **[Louis-Ferdinand Céline](https://de.wikipedia.org/wiki/Louis-Ferdinand_C%C3%A9line):** [*Reise ans Ende der Nacht*](https://de.wikipedia.org/wiki/Reise_ans_Ende_der_Nacht) (1932)
   * **[André Malraux](https://de.wikipedia.org/wiki/Andr%C3%A9_Malraux):** [*So lebt der Mensch*](https://de.wikipedia.org/wiki/So_lebt_der_Mensch) (*La Condition humaine*, 1933)
 
-## 5. Nachkriegszeit bis 1980er: Existenzialismus, Absurdes Theater und *Nouveau Roman*
+## Nachkriegszeit bis 1980er: Existenzialismus, Absurdes Theater und *Nouveau Roman*
 
 Unter dem Eindruck des [Zweiten Weltkriegs](https://de.wikipedia.org/wiki/Zweiter_Weltkrieg), der deutschen Besatzung und des Algerienkriegs wurde Frankreich von philosophisch aufgeladenen Strömungen und radikalen Formexperimenten geprägt.
 
@@ -68,7 +330,7 @@ Unter dem Eindruck des [Zweiten Weltkriegs](https://de.wikipedia.org/wiki/Zweite
   * **[Raymond Queneau](https://de.wikipedia.org/wiki/Raymond_Queneau):** [*Stilübungen*](https://de.wikipedia.org/wiki/Stil%C3%BCbungen) (1947), [*Zazie in der Metro*](https://de.wikipedia.org/wiki/Zazie_in_der_Metro) (1959)
   * **[Françoise Sagan](https://de.wikipedia.org/wiki/Fran%C3%A7oise_Sagan):** [*Bonjour tristesse*](https://de.wikipedia.org/wiki/Bonjour_tristesse) (1954)
 
-## 6. 1990er bis heute: Autofiktion, Gesellschaftskritik und Frankophonie
+## 1990er bis heute: Autofiktion, Gesellschaftskritik und Frankophonie
 
 Die zeitgenössische französische Literatur verbindet oft schonungslose Gesellschaftsdiagnosen mit stark autobiografisch geprägter *Autofiktion* und öffnet sich zunehmend globalen, [frankophonen](https://de.wikipedia.org/wiki/Frankophonie) Perspektiven.
 
@@ -86,42 +348,4 @@ Die zeitgenössische französische Literatur verbindet oft schonungslose Gesells
 
 Seit dem **18. Jahrhundert** prägt Frankreich die europäische Literaturgeschichte durch das Wechselspiel aus intellektueller Schärfe und ästhetischer Rebellion: Auf die Vernunft der **Aufklärung** folgten das Pathos der **Romantik**, die präzise Gesellschaftsbeobachtung von **Realismus und Naturalismus** sowie die radikalen Formbrüche der **Moderne**, des **Existenzialismus** und des ***Nouveau Roman***. **Heute** dominieren neben der scharfen Gesellschaftsanalyse vor allem die *Autofiktion* und eine vielfältige, weltweit vernetzte frankophone Literatur.
 
-## Visualisierung: Epochen-Zeitstrahl
 
-```{python}
-#| echo: false
-#| eval: true
-import graphviz
-
-dot = graphviz.Digraph(comment="Übersicht Belletristik Frankreich", format="svg")
-dot.attr(rankdir="TB", splines="ortho", nodesep="0.4", ranksep="0.6", fontname="Helvetica", bgcolor="transparent")
-dot.attr("node", shape="box", style="rounded,filled", fontname="Helvetica", fontsize="11", color="#3e2723", margin="0.2,0.12")
-dot.attr("edge", color="#7f8c8d", penwidth="1.5", arrowsize="0.8")
-
-epochen = [
-    ("f1", "1. 18. Jh.: Aufklärung (Siècle des Lumières)", "Vernunft, Fortschritt, Kritik an Absolutismus & Kirche
-Montesquieu · Voltaire · Rousseau · Diderot · Laclos · Beaumarchais", "#f9ebea"),
-    ("f2", "2. Erste Hälfte 19. Jh.: Romantik (Le Romantisme)", "Gefühl, Individualismus, Melancholie, Mittelalter
-Chateaubriand · Staël · Hugo · Dumas · Sand · Lamartine", "#f2d7d5"),
-    ("f3", "3. Mitte–Ende 19. Jh.: Realismus, Naturalismus & Symbolismus", "Gesellschaftsanalyse, Milieustudien, Traum & Musikalität
-Stendhal · Balzac · Flaubert · Zola · Maupassant · Baudelaire · Rimbaud", "#e6b0aa"),
-    ("f4", "4. Erste Hälfte 20. Jh.: Moderne & Surrealismus", "Erinnerung, Zeit, Unbewusstes, Avantgarde
-Proust · Gide · Breton · Céline · Malraux", "#d98880"),
-    ("f5", "5. Nachkriegszeit–1980er: Existenzialismus & Nouveau Roman", "Freiheit, das Absurde, Formexperimente, Oulipo
-Sartre · Camus · Beauvoir · Beckett · Ionesco · Duras · Queneau", "#cd6155"),
-    ("f6", "6. 1990er bis heute: Autofiktion & Frankophonie", "Gesellschaftsdiagnosen, Klassenfragen, globale Stimmen
-Ernaux · Houellebecq · Carrère · Slimani · Louis · Nothomb · Reza", "#a93226"),
-]
-
-for node_id, titel, details, farbe in epochen:
-    text_color = "#ffffff" if node_id in ("f5", "f6") else "#2c1e1c"
-    label = f"<<B>{titel}</B><BR/><FONT POINT-SIZE='9.5'>{details.replace(chr(10), '<BR/>')}</FONT>>"
-    dot.node(node_id, label=label, fillcolor=farbe, fontcolor=text_color)
-
-for i in range(len(epochen) - 1):
-    dot.edge(epochen[i][0], epochen[i + 1][0])
-
-dot.render("fr_literatur_epochen", cleanup=True)
-```
-
-![](fr_literatur_epochen.svg){width=90%}

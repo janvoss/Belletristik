@@ -25,7 +25,7 @@ In der Zeit der Staatsgründung dominierten zunächst politische Schriften, Essa
   * **Susanna Rowson:** *Charlotte Temple* (1791 – ein riesiger Bestseller über Verführung und Moral)
   * **Charles Brockden Brown:** *Wieland* (1798 – Begründer des amerikanischen Schauerromans / *American Gothic*)
 
-## 2. Erste Hälfte des 19. Jahrhunderts: Romantik und Transzendentalismus (ca. 1820–1860)
+## Erste Hälfte des 19. Jahrhunderts: Romantik und Transzendentalismus (ca. 1820–1860)
 
 In dieser Phase („American Renaissance“) löste sich die amerikanische Literatur endgültig von europäischen Mustern und schuf eigene Mythen.
 
@@ -166,8 +166,6 @@ with open(svg_path, "w", encoding="utf-8") as f:
 
 Die Entwicklung der US-amerikanischen Belletristik vom 18. Jahrhundert bis heute spiegelt die Geschichte, die gesellschaftlichen Umbrüche und die kulturelle Identitätssuche der Vereinigten Staaten wider. Sie lässt sich grob in folgenden Epochen.
 
-## Epochen-Zeitstrahl
-
 ```{python}
 #| echo: false
 #| eval: true
@@ -215,37 +213,37 @@ dot.attr(
 epochen = [
     (
         "e1",
-        "1. Spätes 18. Jh.: Aufklärung &amp; Revolution",
+        "Spätes 18. Jh.: Aufklärung &amp; Revolution",
         "Vernunft, Tugend, erste Romane\nW. H. Brown · S. Rowson · C. B. Brown",
         "#e8f4f8"
     ),
     (
         "e2",
-        "2. ca. 1820–1860: Romantik &amp; Transzendentalismus",
+        "ca. 1820–1860: Romantik &amp; Transzendentalismus",
         "Natur, Individualismus, Dark Romanticism\nIrving · Cooper · Thoreau · Hawthorne · Melville · Poe · Stowe",
         "#d4e6f1"
     ),
     (
         "e3",
-        "3. ca. 1865–1914: Realismus &amp; Naturalismus",
+        "ca. 1865–1914: Realismus &amp; Naturalismus",
         "Alltagssprache, Sozialkritik, Regionalismus\nTwain · H. James · Chopin · Crane · London · Dreiser · Wharton",
         "#a9cce3"
     ),
     (
         "e4",
-        "4. ca. 1914–1945: Moderne &amp; Lost Generation",
+        "ca. 1914–1945: Moderne &amp; Lost Generation",
         "Desillusionierung, Eisberg-Theorie, Harlem Renaissance\nFitzgerald · Hemingway · Faulkner · Steinbeck · Hurston",
         "#7fb3d5"
     ),
     (
         "e5",
-        "5. Nachkriegszeit bis 1980er: Beat &amp; Postmoderne",
+        "Nachkriegszeit bis 1980er: Beat &amp; Postmoderne",
         "Konformitätskritik, Metafiktion, Bürgerrechtsbewegung\nSalinger · Ellison · Baldwin · Kerouac · Vonnegut · Pynchon · Morrison",
         "#5499c7"
     ),
     (
         "e6",
-        "6. 1990er bis heute: Pluralismus &amp; Gegenwart",
+        "1990er bis heute: Pluralismus &amp; Gegenwart",
         "Diversität, Globalisierung, Autofiktion, Cli-Fi\nDeLillo · Wallace · Franzen · McCarthy · Whitehead · Tartt · Vuong",
         "#2980b9"
     ),
@@ -273,7 +271,7 @@ dot.render(output_filename, cleanup=True)
 ![](us_literatur_epochen.svg){width=90%}
 
 
-## 1. Spätes 18. Jahrhundert: Aufklärung, Revolution und die ersten Romane
+## Spätes 18. Jahrhundert: Aufklärung, Revolution und die ersten Romane
 
 In der Zeit der Staatsgründung dominierten zunächst politische Schriften, Essays und Autobiografien (z. B. [Benjamin Franklin](https://de.wikipedia.org/wiki/Benjamin_Franklin), [Thomas Paine](https://de.wikipedia.org/wiki/Thomas_Paine)). Erst nach der Unabhängigkeit entstanden die ersten eigenständigen amerikanischen Romane, die sich oft an europäischen Vorbildern (wie dem Briefroman oder dem Schauerroman) orientierten.
 
@@ -283,7 +281,7 @@ In der Zeit der Staatsgründung dominierten zunächst politische Schriften, Essa
   * **[Susanna Rowson](https://de.wikipedia.org/wiki/Susanna_Rowson):** [*Charlotte Temple*](https://en.wikipedia.org/wiki/Charlotte_Temple) (1791 – ein riesiger Bestseller über Verführung und Moral)
   * **[Charles Brockden Brown](https://de.wikipedia.org/wiki/Charles_Brockden_Brown):** [*Wieland*](https://de.wikipedia.org/wiki/Wieland_(Roman)) (1798 – Begründer des amerikanischen Schauerromans / *American Gothic*)
 
-## 2. Erste Hälfte des 19. Jahrhunderts: Romantik und Transzendentalismus (ca. 1820–1860)
+## Erste Hälfte des 19. Jahrhunderts: Romantik und Transzendentalismus (ca. 1820–1860)
 
 In dieser Phase ([„American Renaissance“](https://de.wikipedia.org/wiki/American_Renaissance)) löste sich die amerikanische Literatur endgültig von europäischen Mustern und schuf eigene Mythen.
 
@@ -297,7 +295,7 @@ In dieser Phase ([„American Renaissance“](https://de.wikipedia.org/wiki/Amer
   * **[Edgar Allan Poe](https://de.wikipedia.org/wiki/Edgar_Allan_Poe):** Meister der Kurzgeschichte, des Horrors und Begründer der Detektivgeschichte ([*Der Untergang des Hauses Usher*](https://de.wikipedia.org/wiki/Der_Untergang_des_Hauses_Usher), [*Der Rabe*](https://de.wikipedia.org/wiki/Der_Rabe_(Poe)))
   * **[Harriet Beecher Stowe](https://de.wikipedia.org/wiki/Harriet_Beecher_Stowe):** [*Onkel Toms Hütte*](https://de.wikipedia.org/wiki/Onkel_Toms_H%C3%BCtte) (1852 – politisch hochwirksamer Roman gegen die Sklaverei)
 
-## 3. Zweite Hälfte des 19. Jahrhunderts: Realismus, Regionalismus und Naturalismus (ca. 1865–1914)
+## Zweite Hälfte des 19. Jahrhunderts: Realismus, Regionalismus und Naturalismus (ca. 1865–1914)
 
 Nach dem traumatischen [Amerikanischen Bürgerkrieg](https://de.wikipedia.org/wiki/Sezessionskrieg) und im Zuge von Industrialisierung, Urbanisierung und Masseneinwanderung wandte sich die Literatur der ungeschönten Wirklichkeit zu.
 
@@ -311,7 +309,7 @@ Nach dem traumatischen [Amerikanischen Bürgerkrieg](https://de.wikipedia.org/wi
   * **[Theodore Dreiser](https://de.wikipedia.org/wiki/Theodore_Dreiser):** [*Schwester Carrie*](https://de.wikipedia.org/wiki/Schwester_Carrie) (1900)
   * **[Edith Wharton](https://de.wikipedia.org/wiki/Edith_Wharton):** [*Zeit der Unschuld*](https://de.wikipedia.org/wiki/Zeit_der_Unschuld) (1920, thematisch im späten 19. Jh. angesiedelt)
 
-## 4. Zwischenkriegszeit: Moderne und „Lost Generation“ (ca. 1914–1945)
+## Zwischenkriegszeit: Moderne und „Lost Generation“ (ca. 1914–1945)
 
 Der [Erste Weltkrieg](https://de.wikipedia.org/wiki/Erster_Weltkrieg), die [„Roaring Twenties“](https://de.wikipedia.org/wiki/Roaring_Twenties) und die [Weltwirtschaftskrise](https://de.wikipedia.org/wiki/Great_Depression) (*Great Depression*) führten zu radikalen formalen Experimenten und tiefer Desillusionierung.
 
@@ -324,7 +322,7 @@ Der [Erste Weltkrieg](https://de.wikipedia.org/wiki/Erster_Weltkrieg), die [„R
   * **[Zora Neale Hurston](https://de.wikipedia.org/wiki/Zora_Neale_Hurston):** [*Vor ihren Augen sahen sie Gott*](https://de.wikipedia.org/wiki/Vor_ihren_Augen_sahen_sie_Gott) (1937 – Hauptwerk der Harlem Renaissance)
   * **[John Dos Passos](https://de.wikipedia.org/wiki/John_Dos_Passos):** [*Manhattan Transfer*](https://de.wikipedia.org/wiki/Manhattan_Transfer) (1925)
 
-## 5. Nachkriegszeit bis 1980er: Konformitätskritik, Beat Generation und Postmoderne
+## Nachkriegszeit bis 1980er: Konformitätskritik, Beat Generation und Postmoderne
 
 Nach dem [Zweiten Weltkrieg](https://de.wikipedia.org/wiki/Zweiter_Weltkrieg) stiegen die USA zur Supermacht auf. In der Literatur standen jedoch oft Entfremdung, Rebellion gegen spießbürgerliche Normen, die [Bürgerrechtsbewegung](https://de.wikipedia.org/wiki/B%C3%BCrgerrechtsbewegung) und das Hinterfragen der Realität selbst im Mittelpunkt.
 
@@ -340,7 +338,7 @@ Nach dem [Zweiten Weltkrieg](https://de.wikipedia.org/wiki/Zweiter_Weltkrieg) st
   * **[Philip Roth](https://de.wikipedia.org/wiki/Philip_Roth), [Saul Bellow](https://de.wikipedia.org/wiki/Saul_Bellow), [John Updike](https://de.wikipedia.org/wiki/John_Updike):** Chronisten des amerikanischen Mittelstands und jüdisch-amerikanischer Identität
   * **[Toni Morrison](https://de.wikipedia.org/wiki/Toni_Morrison):** [*Menschenkind*](https://de.wikipedia.org/wiki/Menschenkind_(Roman)) (*Beloved*, 1987 – Aufarbeitung der Sklaverei; [Literaturnobelpreis](https://de.wikipedia.org/wiki/Nobelpreis_f%C3%BCr_Literatur) 1993)
 
-## 6. 1990er bis heute: Pluralismus, Diversität und Gegenwartsliteratur
+## 1990er bis heute: Pluralismus, Diversität und Gegenwartsliteratur
 
 Seit dem Ende des [Kalten Krieges](https://de.wikipedia.org/wiki/Kalter_Krieg) ist die US-Belletristik stark durch Globalisierung, Digitalisierung, politische Polarisierung und eine enorme Vielfalt an Perspektiven geprägt.
 

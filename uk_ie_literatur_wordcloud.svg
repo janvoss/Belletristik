@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800">
+<style>@font-face{font-family:'Droid Sans Mono';font-weight:normal;font-style:normal;src:url("data:application/font-woff;charset=utf-8;base64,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")format("woff");}</style>
+<style>text{font-family:'Droid Sans Mono';font-weight:normal;font-style:normal;}</style>
+<text transform="translate(40,457)" font-size="115" style="fill:rgb(202, 234, 195)">literaturnobelpreis</text>
+<text transform="translate(899,382) rotate(-90)" font-size="104" style="fill:rgb(0, 95, 38)">romans</text>
+<text transform="translate(538,743)" font-size="104" style="fill:rgb(242, 250, 240)">william</text>
+<text transform="translate(1226,798) rotate(-90)" font-size="91" style="fill:rgb(222, 242, 217)">lyrik</text>
+<text transform="translate(50,203)" font-size="91" style="fill:rgb(151, 212, 146)">stimmen</text>
+<text transform="translate(618,534)" font-size="91" style="fill:rgb(0, 77, 31)">samuel</text>
+<text transform="translate(236,94)" font-size="90" style="fill:rgb(136, 206, 135)">romantik</text>
+<text transform="translate(235,615)" font-size="90" style="fill:rgb(182, 226, 175)">renaissance</text>
+<text transform="translate(228,272)" font-size="75" style="fill:rgb(66, 171, 93)">historischen</text>
+<text transform="translate(930,137)" font-size="74" style="fill:rgb(230, 245, 225)">spannungen</text>
+<text transform="translate(821,357) rotate(-90)" font-size="74" style="fill:rgb(20, 126, 58)">aufstieg</text>
+<text transform="translate(406,368)" font-size="74" style="fill:rgb(134, 204, 133)">satire</text>
+<text transform="translate(23,732)" font-size="74" style="fill:rgb(20, 126, 58)">bürgerliche</text>
+<text transform="translate(219,785)" font-size="55" style="fill:rgb(231, 246, 227)">gesellschaftssatire</text>
+<text transform="translate(1119,755) rotate(-90)" font-size="55" style="fill:rgb(0, 73, 29)">während</text>
+<text transform="translate(1069,794) rotate(-90)" font-size="55" style="fill:rgb(144, 209, 141)">autorinnen</text>
+<text transform="translate(1003,359)" font-size="55" style="fill:rgb(242, 250, 240)">historische</text>
+<text transform="translate(1250,268)" font-size="55" style="fill:rgb(227, 244, 222)">jane</text>
+<text transform="translate(502,139)" font-size="55" style="fill:rgb(146, 210, 143)">shelley</text>
+<text transform="translate(248,545)" font-size="55" style="fill:rgb(231, 246, 227)">john</text>
+<text transform="translate(184,364)" font-size="55" style="fill:rgb(170, 221, 164)">brontë</text>
+<text transform="translate(1010,202)" font-size="55" style="fill:rgb(195, 231, 188)">george</text>
+<text transform="translate(446,684)" font-size="55" style="fill:rgb(192, 230, 185)">eliot</text>
+<text transform="translate(376,534)" font-size="55" style="fill:rgb(0, 107, 43)">moderne</text>
+<text transform="translate(932,269)" font-size="55" style="fill:rgb(225, 243, 220)">weltkrieg</text>
+<text transform="translate(39,86)" font-size="55" style="fill:rgb(128, 202, 128)">angry</text>
+<text transform="translate(7,608)" font-size="55" style="fill:rgb(158, 215, 152)">young</text>
+<text transform="translate(260,660)" font-size="55" style="fill:rgb(0, 86, 34)">men</text>
+<text transform="translate(442,199)" font-size="55" style="fill:rgb(118, 197, 120)">troubles</text>
+<text transform="translate(1084,76)" font-size="55" style="fill:rgb(44, 148, 76)">realismus</text>
+<text transform="translate(1383,790) rotate(-90)" font-size="55" style="fill:rgb(23, 129, 61)">postkoloniale</text>
+<text transform="translate(201,134)" font-size="55" style="fill:rgb(61, 166, 90)">gegenwart</text>
+<text transform="translate(47,388) rotate(-90)" font-size="55" style="fill:rgb(0, 109, 44)">smith</text>
+<text transform="translate(1319,792) rotate(-90)" font-size="41" style="fill:rgb(0, 85, 34)">belletristik</text>
+<text transform="translate(51,304)" font-size="41" style="fill:rgb(0, 74, 30)">großbritanniens</text>
+<text transform="translate(626,654)" font-size="41" style="fill:rgb(0, 71, 28)">irlands</text>
+<text transform="translate(240,661) rotate(-90)" font-size="41" style="fill:rgb(109, 192, 114)">vereint</text>
+<text transform="translate(102,32)" font-size="41" style="fill:rgb(59, 164, 88)">jahrhundertealte</text>
+<text transform="translate(916,41)" font-size="41" style="fill:rgb(52, 157, 83)">tradition</text>
+<text transform="translate(573,310)" font-size="41" style="fill:rgb(196, 232, 189)">dramas</text>
+<text transform="translate(900,297)" font-size="35" style="fill:rgb(160, 217, 155)">tiefgreifenden</text>
+<text transform="translate(928,191) rotate(-90)" font-size="35" style="fill:rgb(160, 217, 155)">zerfall</text>
+<text transform="translate(147,485)" font-size="35" style="fill:rgb(218, 240, 212)">britischen</text>
+<text transform="translate(520,564)" font-size="35" style="fill:rgb(63, 168, 91)">weltreichs</text>
+<text transform="translate(986,391)" font-size="35" style="fill:rgb(156, 215, 151)">industrielle</text>
+<text transform="translate(1124,488)" font-size="35" style="fill:rgb(10, 118, 51)">revolution</text>
+<text transform="translate(1001,783) rotate(-90)" font-size="35" style="fill:rgb(247, 252, 245)">unabhängigkeit</text>
+<text transform="translate(453,482)" font-size="32" style="fill:rgb(199, 233, 192)">nordirlandkonflikt</text>
+<text transform="translate(1276,688) rotate(-90)" font-size="32" style="fill:rgb(217, 240, 211)">rückkehr</text>
+<text transform="translate(1145,779) rotate(-90)" font-size="32" style="fill:rgb(200, 233, 193)">postkolonialer</text>
+<text transform="translate(1285,223)" font-size="32" style="fill:rgb(69, 173, 95)">ins</text>
+<text transform="translate(970,612) rotate(-90)" font-size="32" style="fill:rgb(139, 207, 137)">zentrum</text>
+<text transform="translate(18,658)" font-size="32" style="fill:rgb(243, 250, 240)">lässt</text>
+<text transform="translate(98,551)" font-size="32" style="fill:rgb(233, 247, 229)">grob</text>
+<text transform="translate(35,555) rotate(-90)" font-size="32" style="fill:rgb(231, 246, 226)">folgende</text>
+<text transform="translate(5,777)" font-size="32" style="fill:rgb(246, 252, 244)">unterteilen</text>
+<text transform="translate(1145,24)" font-size="30" style="fill:rgb(114, 195, 117)">empfindsamkeit</text>
+<text transform="translate(741,558)" font-size="30" style="fill:rgb(61, 166, 90)">etablierte</text>
+<text transform="translate(991,163)" font-size="30" style="fill:rgb(43, 147, 75)">leitgattung</text>
+<text transform="translate(199,661) rotate(-90)" font-size="30" style="fill:rgb(216, 240, 210)">begleitet</text>
+<text transform="translate(826,638)" font-size="30" style="fill:rgb(39, 143, 72)">scharfer</text>
+<text transform="translate(1195,303)" font-size="26" style="fill:rgb(99, 188, 110)">pädagogischen</text>
+<text transform="translate(1030,793) rotate(-90)" font-size="26" style="fill:rgb(0, 89, 36)">entwürfen</text>
+<text transform="translate(683,379)" font-size="26" style="fill:rgb(239, 249, 236)">frühen</text>
+<text transform="translate(30,179) rotate(-90)" font-size="26" style="fill:rgb(112, 194, 116)">vorboten</text>
+<text transform="translate(379,638)" font-size="26" style="fill:rgb(242, 250, 239)">schauerliteratur</text>
+<text transform="translate(1208,176)" font-size="26" style="fill:rgb(64, 170, 93)">realistische</text>
+<text transform="translate(537,18)" font-size="22" style="fill:rgb(184, 227, 178)">alltagsbeobachtung</text>
+<text transform="translate(833,684)" font-size="22" style="fill:rgb(174, 222, 167)">brief</text>
+<text transform="translate(244,386)" font-size="22" style="fill:rgb(226, 244, 221)">schelmenromane</text>
+<text transform="translate(879,349)" font-size="22" style="fill:rgb(0, 83, 33)">moral</text>
+<text transform="translate(1339,699) rotate(-90)" font-size="22" style="fill:rgb(178, 224, 172)">ironie</text>
+<text transform="translate(898,763)" font-size="22" style="fill:rgb(162, 217, 156)">gothic</text>
+<text transform="translate(816,656)" font-size="22" style="fill:rgb(183, 226, 177)">fiction</text>
+<text transform="translate(1184,521)" font-size="22" style="fill:rgb(187, 228, 180)">daniel</text>
+<text transform="translate(360,481)" font-size="22" style="fill:rgb(82, 179, 101)">defoe</text>
+<text transform="translate(73,262)" font-size="22" style="fill:rgb(0, 101, 41)">robinson</text>
+<text transform="translate(604,389)" font-size="22" style="fill:rgb(225, 243, 220)">crusoe</text>
+<text transform="translate(843,391)" font-size="22" style="fill:rgb(134, 204, 133)">moll</text>
+<text transform="translate(851,790)" font-size="22" style="fill:rgb(236, 248, 232)">flanders</text>
+<text transform="translate(104,230)" font-size="22" style="fill:rgb(175, 223, 168)">jonathan</text>
+<text transform="translate(115,128)" font-size="22" style="fill:rgb(230, 245, 225)">swift</text>
+<text transform="translate(948,64)" font-size="22" style="fill:rgb(8, 116, 50)">gullivers</text>
+<text transform="translate(679,341)" font-size="22" style="fill:rgb(42, 146, 74)">reisen</text>
+<text transform="translate(434,299)" font-size="22" style="fill:rgb(178, 224, 172)">politische</text>
+<text transform="translate(302,321)" font-size="22" style="fill:rgb(42, 146, 74)">richardson</text>
+<text transform="translate(1259,383)" font-size="22" style="fill:rgb(247, 252, 245)">pamela</text>
+<text transform="translate(57,503)" font-size="22" style="fill:rgb(96, 186, 108)">clarissa</text>
+<text transform="translate(839,221) rotate(-90)" font-size="22" style="fill:rgb(192, 230, 185)">briefromane</text>
+<text transform="translate(884,579)" font-size="22" style="fill:rgb(205, 236, 199)">henry</text>
+<text transform="translate(646,223)" font-size="22" style="fill:rgb(86, 181, 103)">fielding</text>
+<text transform="translate(577,218)" font-size="22" style="fill:rgb(135, 205, 134)">tom</text>
+<text transform="translate(836,607)" font-size="22" style="fill:rgb(196, 232, 189)">jones</text>
+<text transform="translate(1289,196)" font-size="22" style="fill:rgb(47, 152, 79)">laurence</text>
+<text transform="translate(966,81)" font-size="22" style="fill:rgb(231, 246, 227)">sterne</text>
+<text transform="translate(358,564)" font-size="22" style="fill:rgb(0, 104, 42)">leben</text>
+<text transform="translate(48,337)" font-size="22" style="fill:rgb(0, 99, 40)">ansichten</text>
+<text transform="translate(755,193) rotate(-90)" font-size="22" style="fill:rgb(247, 252, 245)">tristram</text>
+<text transform="translate(43,479)" font-size="22" style="fill:rgb(44, 148, 76)">shandy</text>
+<text transform="translate(101,681)" font-size="22" style="fill:rgb(8, 116, 50)">experimentelle</text>
+<text transform="translate(69,797)" font-size="22" style="fill:rgb(167, 219, 160)">metafiktion</text>
+<text transform="translate(391,227)" font-size="22" style="fill:rgb(0, 87, 35)">horace</text>
+<text transform="translate(1086,505)" font-size="22" style="fill:rgb(246, 252, 244)">walpole</text>
+<text transform="translate(390,664)" font-size="22" style="fill:rgb(22, 128, 60)">burg</text>
+<text transform="translate(11,22)" font-size="22" style="fill:rgb(200, 233, 193)">otranto</text>
+<text transform="translate(1392,157) rotate(-90)" font-size="22" style="fill:rgb(5, 113, 47)">beginn</text>
+<text transform="translate(1070,94)" font-size="22" style="fill:rgb(45, 149, 77)">schauerromans</text>
+<text transform="translate(28,570)" font-size="22" style="fill:rgb(0, 77, 31)">fanny</text>
+<text transform="translate(1247,265) rotate(-90)" font-size="22" style="fill:rgb(135, 205, 134)">burney</text>
+<text transform="translate(74,522)" font-size="22" style="fill:rgb(122, 199, 123)">evelina</text>
+<text transform="translate(1008,311)" font-size="18" style="fill:rgb(0, 74, 30)">regentschaftszeit</text>
+<text transform="translate(808,477)" font-size="18" style="fill:rgb(47, 152, 79)">prägte</text>
+<text transform="translate(353,499)" font-size="18" style="fill:rgb(174, 222, 167)">schufen</text>
+<text transform="translate(717,303)" font-size="18" style="fill:rgb(138, 206, 136)">allem</text>
+<text transform="translate(427,154)" font-size="18" style="fill:rgb(32, 136, 67)">psychologisch</text>
+<text transform="translate(958,477)" font-size="18" style="fill:rgb(129, 202, 129)">feine</text>
+<text transform="translate(121,315)" font-size="14" style="fill:rgb(238, 248, 234)">gesellschaftsporträts</text>
+<text transform="translate(1315,39)" font-size="14" style="fill:rgb(146, 210, 143)">parallel</text>
+<text transform="translate(470,459) rotate(-90)" font-size="14" style="fill:rgb(36, 140, 70)">dunkle</text>
+<text transform="translate(141,43)" font-size="14" style="fill:rgb(244, 251, 242)">schauertradition</text>
+</svg>

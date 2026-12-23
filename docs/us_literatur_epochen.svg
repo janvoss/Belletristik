@@ -10,16 +10,16 @@
 <!-- e1 -->
 <g id="node1" class="node">
 <title>e1</title>
-<path fill="#e8f4f8" stroke="#2c3e50" d="M270.3,-492.68C270.3,-492.68 44.25,-492.68 44.25,-492.68 38.25,-492.68 32.25,-486.68 32.25,-480.68 32.25,-480.68 32.25,-458.4 32.25,-458.4 32.25,-452.4 38.25,-446.4 44.25,-446.4 44.25,-446.4 270.3,-446.4 270.3,-446.4 276.3,-446.4 282.3,-452.4 282.3,-458.4 282.3,-458.4 282.3,-480.68 282.3,-480.68 282.3,-486.68 276.3,-492.68 270.3,-492.68"/>
-<text text-anchor="start" x="46.65" y="-474.59" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#1a252f">1. Spätes 18. Jh.: Aufklärung &amp; Revolution</text>
+<path fill="#e8f4f8" stroke="#2c3e50" d="M264.3,-492.68C264.3,-492.68 50.25,-492.68 50.25,-492.68 44.25,-492.68 38.25,-486.68 38.25,-480.68 38.25,-480.68 38.25,-458.4 38.25,-458.4 38.25,-452.4 44.25,-446.4 50.25,-446.4 50.25,-446.4 264.3,-446.4 264.3,-446.4 270.3,-446.4 276.3,-452.4 276.3,-458.4 276.3,-458.4 276.3,-480.68 276.3,-480.68 276.3,-486.68 270.3,-492.68 264.3,-492.68"/>
+<text text-anchor="start" x="52.65" y="-474.59" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#1a252f">Spätes 18. Jh.: Aufklärung &amp; Revolution</text>
 <text text-anchor="start" x="91.28" y="-465.49" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1a252f">Vernunft, Tugend, erste Romane</text>
 <text text-anchor="start" x="78.53" y="-456.49" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1a252f">W. H. Brown · S. Rowson · C. B. Brown</text>
 </g>
 <!-- e2 -->
 <g id="node2" class="node">
 <title>e2</title>
-<path fill="#d4e6f1" stroke="#2c3e50" d="M292.8,-403.4C292.8,-403.4 21.75,-403.4 21.75,-403.4 15.75,-403.4 9.75,-397.4 9.75,-391.4 9.75,-391.4 9.75,-369.12 9.75,-369.12 9.75,-363.12 15.75,-357.12 21.75,-357.12 21.75,-357.12 292.8,-357.12 292.8,-357.12 298.8,-357.12 304.8,-363.12 304.8,-369.12 304.8,-369.12 304.8,-391.4 304.8,-391.4 304.8,-397.4 298.8,-403.4 292.8,-403.4"/>
-<text text-anchor="start" x="24.15" y="-385.31" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#1a252f">2. ca. 1820–1860: Romantik &amp; Transzendentalismus</text>
+<path fill="#d4e6f1" stroke="#2c3e50" d="M286.8,-403.4C286.8,-403.4 27.75,-403.4 27.75,-403.4 21.75,-403.4 15.75,-397.4 15.75,-391.4 15.75,-391.4 15.75,-369.12 15.75,-369.12 15.75,-363.12 21.75,-357.12 27.75,-357.12 27.75,-357.12 286.8,-357.12 286.8,-357.12 292.8,-357.12 298.8,-363.12 298.8,-369.12 298.8,-369.12 298.8,-391.4 298.8,-391.4 298.8,-397.4 292.8,-403.4 286.8,-403.4"/>
+<text text-anchor="start" x="30.15" y="-385.31" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#1a252f">ca. 1820–1860: Romantik &amp; Transzendentalismus</text>
 <text text-anchor="start" x="72.53" y="-376.21" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1a252f">Natur, Individualismus, Dark Romanticism</text>
 <text text-anchor="start" x="31.65" y="-367.21" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1a252f">Irving · Cooper · Thoreau · Hawthorne · Melville · Poe · Stowe</text>
 </g>
@@ -33,7 +33,7 @@
 <g id="node3" class="node">
 <title>e3</title>
 <path fill="#a9cce3" stroke="#2c3e50" d="M289.43,-314.12C289.43,-314.12 25.12,-314.12 25.12,-314.12 19.12,-314.12 13.12,-308.12 13.12,-302.12 13.12,-302.12 13.12,-279.84 13.12,-279.84 13.12,-273.84 19.12,-267.84 25.12,-267.84 25.12,-267.84 289.43,-267.84 289.43,-267.84 295.43,-267.84 301.43,-273.84 301.43,-279.84 301.43,-279.84 301.43,-302.12 301.43,-302.12 301.43,-308.12 295.43,-314.12 289.43,-314.12"/>
-<text text-anchor="start" x="42.53" y="-296.03" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#1a252f">3. ca. 1865–1914: Realismus &amp; Naturalismus</text>
+<text text-anchor="start" x="48.53" y="-296.03" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#1a252f">ca. 1865–1914: Realismus &amp; Naturalismus</text>
 <text text-anchor="start" x="69.53" y="-286.93" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1a252f">Alltagssprache, Sozialkritik, Regionalismus</text>
 <text text-anchor="start" x="27.53" y="-277.93" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1a252f">Twain · H. James · Chopin · Crane · London · Dreiser · Wharton</text>
 </g>
@@ -46,8 +46,8 @@
 <!-- e4 -->
 <g id="node4" class="node">
 <title>e4</title>
-<path fill="#7fb3d5" stroke="#2c3e50" d="M277.05,-224.84C277.05,-224.84 37.5,-224.84 37.5,-224.84 31.5,-224.84 25.5,-218.84 25.5,-212.84 25.5,-212.84 25.5,-190.56 25.5,-190.56 25.5,-184.56 31.5,-178.56 37.5,-178.56 37.5,-178.56 277.05,-178.56 277.05,-178.56 283.05,-178.56 289.05,-184.56 289.05,-190.56 289.05,-190.56 289.05,-212.84 289.05,-212.84 289.05,-218.84 283.05,-224.84 277.05,-224.84"/>
-<text text-anchor="start" x="39.9" y="-206.75" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#1a252f">4. ca. 1914–1945: Moderne &amp; Lost Generation</text>
+<path fill="#7fb3d5" stroke="#2c3e50" d="M276.3,-224.84C276.3,-224.84 38.25,-224.84 38.25,-224.84 32.25,-224.84 26.25,-218.84 26.25,-212.84 26.25,-212.84 26.25,-190.56 26.25,-190.56 26.25,-184.56 32.25,-178.56 38.25,-178.56 38.25,-178.56 276.3,-178.56 276.3,-178.56 282.3,-178.56 288.3,-184.56 288.3,-190.56 288.3,-190.56 288.3,-212.84 288.3,-212.84 288.3,-218.84 282.3,-224.84 276.3,-224.84"/>
+<text text-anchor="start" x="45.9" y="-206.75" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#1a252f">ca. 1914–1945: Moderne &amp; Lost Generation</text>
 <text text-anchor="start" x="40.65" y="-197.65" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1a252f">Desillusionierung, Eisberg&#45;Theorie, Harlem Renaissance</text>
 <text text-anchor="start" x="43.28" y="-188.65" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#1a252f">Fitzgerald · Hemingway · Faulkner · Steinbeck · Hurston</text>
 </g>
@@ -61,7 +61,7 @@
 <g id="node5" class="node">
 <title>e5</title>
 <path fill="#5499c7" stroke="#2c3e50" d="M302.55,-135.56C302.55,-135.56 12,-135.56 12,-135.56 6,-135.56 0,-129.56 0,-123.56 0,-123.56 0,-101.28 0,-101.28 0,-95.28 6,-89.28 12,-89.28 12,-89.28 302.55,-89.28 302.55,-89.28 308.55,-89.28 314.55,-95.28 314.55,-101.28 314.55,-101.28 314.55,-123.56 314.55,-123.56 314.55,-129.56 308.55,-135.56 302.55,-135.56"/>
-<text text-anchor="start" x="26.78" y="-117.47" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#ffffff">5. Nachkriegszeit bis 1980er: Beat &amp; Postmoderne</text>
+<text text-anchor="start" x="32.78" y="-117.47" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#ffffff">Nachkriegszeit bis 1980er: Beat &amp; Postmoderne</text>
 <text text-anchor="start" x="47.78" y="-108.37" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#ffffff">Konformitätskritik, Metafiktion, Bürgerrechtsbewegung</text>
 <text text-anchor="start" x="14.4" y="-99.37" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#ffffff">Salinger · Ellison · Baldwin · Kerouac · Vonnegut · Pynchon · Morrison</text>
 </g>
@@ -75,7 +75,7 @@
 <g id="node6" class="node">
 <title>e6</title>
 <path fill="#2980b9" stroke="#2c3e50" d="M293.93,-46.28C293.93,-46.28 20.62,-46.28 20.62,-46.28 14.62,-46.28 8.62,-40.28 8.62,-34.28 8.62,-34.28 8.62,-12 8.62,-12 8.62,-6 14.62,0 20.62,0 20.62,0 293.93,0 293.93,0 299.93,0 305.93,-6 305.93,-12 305.93,-12 305.93,-34.28 305.93,-34.28 305.93,-40.28 299.93,-46.28 293.93,-46.28"/>
-<text text-anchor="start" x="38.78" y="-28.19" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#ffffff">6. 1990er bis heute: Pluralismus &amp; Gegenwart</text>
+<text text-anchor="start" x="44.78" y="-28.19" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="11.00" fill="#ffffff">1990er bis heute: Pluralismus &amp; Gegenwart</text>
 <text text-anchor="start" x="69.15" y="-19.09" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#ffffff">Diversität, Globalisierung, Autofiktion, Cli&#45;Fi</text>
 <text text-anchor="start" x="23.03" y="-10.09" font-family="Helvetica,sans-Serif" font-size="9.00" fill="#ffffff">DeLillo · Wallace · Franzen · McCarthy · Whitehead · Tartt · Vuong</text>
 </g>
